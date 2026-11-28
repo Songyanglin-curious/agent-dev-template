@@ -21,7 +21,7 @@
 | [Agent Note](../.agents/notes/README.md) | 长期取舍、替代方案、后果与验证；归档是冻结的历史 | 任务清单或当前系统的权威说明 |
 | 专项 Skill / 生成参考 | 场景工作流与判断标准 / 生成器拥有的穷举结果 | 产品契约 / 手工编辑的生成区域 |
 
-已有项目接入时，`docs/handover/` 只暂存已核实、待明确归属的资料，不声明 `kind`；正式文档承接后连同临时入口移除。没有交接材料不建目录。见 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md)。
+接管已有项目时，`docs/handover/` 只暂存已核实、待明确归属的资料，不声明 `kind`；正式文档承接后连同临时入口移除。没有交接材料不建目录。模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
 
 <a id="writing-rules"></a>
 ## 写作规则

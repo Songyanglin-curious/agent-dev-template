@@ -37,7 +37,7 @@
 4. **实施与同步**：代码、测试、配置和文档在同一次变更中完成；按根 `AGENTS.md` 的触发表更新系统认知与决策记录。
 5. **验证与交付**：按变更范围选择检查；任务文件记录实际交付、验证和遗留，交付说明按事实报告；交付不等于发布。可复用的经验再进入准则、防御模式、cookbook 或 Skill。
 
-具体规则见根 `AGENTS.md`、[文档标准](AGENTS.md)、[Agent Note 规则](../.agents/notes/README.md) 和专项 Skills；不存在统一研发流程 Skill。
+规则见根 `AGENTS.md`、[文档标准](AGENTS.md)、[Agent Note 规则](../.agents/notes/README.md) 和专项 Skills；没有统一流程 Skill。
 
 ## 目录与归属映射
 
@@ -57,6 +57,7 @@
 | `docs/对dsh开发体系研究/` | 对参考体系的机制、证据与可复用原则 | [研究索引](对dsh开发体系研究/README.md) |
 | `.agents/skills/` | 场景工作流与判断标准 | 各 Skill 的 `SKILL.md` |
 | `scripts/` | 可机械判定的结构约束（文档、任务） | [文档门禁](subsystems/documentation-gates.md)、[任务规则](../研发任务/README.md) |
+| `template/` | 可复制的独立研发骨架 | [模板 README](../template/README.md) |
 
 ## 关键机制
 

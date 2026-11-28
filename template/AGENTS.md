@@ -13,6 +13,7 @@
 | 触发 | 应做什么 |
 |---|---|
 | 需要跨回合维护目标、进展与验收 | 用[任务管理](.agents/skills/task-management/SKILL.md)建立或更新一份任务，状态变化时移动原文件；运行任务门禁。问答与一次性小改动不建任务。 |
+| 初始化或接管项目、用模板接入 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 自主调查、合并文件、处理旧入口；架构边界与有争议的权威归属由维护者确认。 |
 | 产生长期设计取舍，或修改 Note 规则 | 更新归属 Note，检查是否取代旧记录；规则变化同步 [Note 说明](.agents/notes/README.md)。运行 Note 门禁。 |
 | 修改文档层级、kind 或写作规则 | 更新[文档标准](docs/AGENTS.md)、模板和相关预算；系统组成或边界变化同步架构；运行文档门禁。 |
 | 修改门禁、共享工具或清单 | 更新[文档门禁](docs/subsystems/documentation-gates.md)和受影响的[工具说明](scripts/README.md)；逻辑变化补失败路径用例。 |

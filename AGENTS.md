@@ -18,6 +18,7 @@ agent-dev-template：面向 AI Agent 辅助软件研发的项目模板，以研�
 | 改动或活动 | 同一次变更中必须完成 |
 |---|---|
 | 新建、推进、交付或归档研发任务 | 按 [任务管理](.agents/skills/task-management/SKILL.md) 维护任务文件；状态变化移动目录并运行 `pnpm run verify-tasks` |
+| 初始化或接管项目 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 自主调查、合并模板文件并处理旧入口；重要架构边界与有争议的权威归属由维护者确认。 |
 | 修改 `scripts/` 中的门禁、共享工具或清单 | 更新 [文档门禁](docs/subsystems/documentation-gates.md)；必要时同步 [scripts 模块](scripts/README.md)；修改门禁逻辑时增加或调整失败路径用例 |
 | 修改 Agent Note 规则、目录或校验脚本 | 更新 [Agent Note 规则](.agents/notes/README.md)；机制说明变化时同步 [体系架构](docs/architecture.md)，运行 `pnpm run test:notes` |
 | 新增或修改 `docs/` 层级、文档 kind 或写作规则 | 更新 [文档标准](docs/AGENTS.md) 与字数预算清单；层级或组成变化时同步 [体系架构](docs/architecture.md) |
@@ -45,6 +46,5 @@ agent-dev-template：面向 AI Agent 辅助软件研发的项目模板，以研�
 
 - 评审变更使用 [code-review](.agents/skills/code-review/SKILL.md)：先建立范围和依据，再用证据报告 blocker/suggestion；不把清单当通过条件。
 - 提交或推送前使用 [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md)：按变更范围选择最小检查，不默认全量；失败停止，不重复已通过的检查。CI 在 push/PR 上运行同一组检查。
-- 初始化或接入项目使用 [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：以代码和实际行为调查，由人确认架构和模块边界。
 - 用 `pnpm run verify-change-docs` 逐项核对文档影响；本地默认提示，CI 的 `--strict` 只执行已建立的 `require` 规则（当前无）。不把未执行或未通过的检查报告为通过。
 - 交付说明列出实际执行的命令和结果；未覆盖或未验证的事项必须明确说明。
