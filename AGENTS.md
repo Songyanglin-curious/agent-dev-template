@@ -1,6 +1,6 @@
 # AGENTS.md
 
-agent-dev-template：面向 AI Agent 辅助软件研发的项目模板，以研发文档体系本身为交付物。说明见 [README](README.md)，体系结构见 [docs/architecture.md](docs/architecture.md)。
+agent-dev-template：AI 辅助研发协作体系的源仓库与模板，交付规则、知识、任务、Skills 与 Scripts；按任务触发、按需组合能力。说明见 [README](README.md)，体系结构见 [docs/architecture.md](docs/architecture.md)。
 
 - 维护文档遵循 [docs/AGENTS.md](docs/AGENTS.md)。
 - `研发输入/` 保存外部原始材料，`研发任务/` 保存本次目标、范围、进展与交付，Agent Note 保存长期决策理由；用链接关联，不建 Issue 系统。

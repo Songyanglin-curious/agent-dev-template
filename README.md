@@ -1,18 +1,32 @@
 # agent-dev-template
 
-面向 AI Agent 辅助软件研发的项目模板。它把研发输入、研发任务、设计决策、系统认知和工程知识放进各自唯一的归属位置，并让文档维护成为研发流程的一部分，而不是研发结束后的整理工作。
+**AI 辅助研发协作体系（AI-assisted Development Framework）** 是给 AI Agent 与研发人员共同使用的一套研发协作规则、知识载体与执行工具。它让 Agent 在人的授权和监督下理解项目、承担研发任务、遵守工程约束、完成交付，并持续维护项目认知。
 
-本仓库既是模板源仓库，也是这套体系的第一次实践：`docs/` 记录体系自身，研发活动本身用来验证和修正这套体系。
+本仓库既是这套体系的源仓库，也是它的第一次实践：`docs/` 记录项目认知与体系自身，研发活动本身用来验证和修正这套体系。
+
+## 定位
+
+| 项 | 内容 |
+|---|---|
+| 项目 | agent-dev-template |
+| 产物 | AI 辅助研发协作模板 |
+| 核心组成 | 规则、知识、任务、Skills、Scripts |
+| 使用方式 | 任务触发，按需组合能力 |
+
+它**不是**完整的 AI Agent 产品或运行时，不是强制所有研发活动遵循固定顺序的工作流引擎，不是项目管理系统或 Issue 系统，也不是绑定特定语言、框架或 CI 平台的工程工具链。文档是知识载体，不是体系的目的；采用这个范围与被否决的命名理由见 [Agent Note](.agents/notes/implemented/process/2026-11-28-AI辅助研发协作体系定位.md)。
 
 ## 解决什么问题
 
-- **认知分层**：架构、子系统、模块文档分别回答“由什么组成”“能力契约是什么”“这个单元怎么用”，读者按需深入。
+- **项目认知**：架构、子系统、模块文档分别回答“由什么组成”“能力契约是什么”“这个单元怎么用”，读者按需深入。
 - **决策留存**：Agent Notes 记录问题、方案、取舍和后果，被否决的方案一并保留，避免反复争论。
-- **文档跟随研发**：触发表、专项 Skills 和变更影响检查共同推动一次改动同步它所属的文档。
+- **授权与监督**：Agent 在明确范围内自主调查、实施和验证；重要架构边界、权威归属和外部操作等待维护者确认或暂停。
+- **认知跟随研发**：触发表、专项 Skills 和变更影响检查共同推动一次改动同步它所属的项目认知与文档。
 - **知识参与研发**：缺陷模式、开发准则、操作指南和 Skills 在对应场景被加载，而不是堆在知识库里。
 - **机械约束优先**：能由脚本判定的结构、格式、链接、预算和冻结规则不依赖 Agent 自觉。
 
 ## 组成
+
+下表按研发信息的负责方分层，承载核心组成中的知识；规则、任务、Skills 和 Scripts 按需跨这些载体使用。
 
 | 部分 | 目录 | 负责 |
 |---|---|---|
@@ -22,13 +36,13 @@
 | 系统认知 | [架构](docs/architecture.md)、[子系统](docs/subsystems/README.md)、模块 README、[持久化记录](docs/persistence-changes/README.md) | 当前系统是什么样 |
 | 工程知识 | [核心准则](docs/core-guidelines/README.md)、[防御性模式](docs/defensive-patterns/README.md)、[cookbook](docs/cookbook/README.md)、[复盘](docs/postmortem/README.md)、`.agents/skills/` | 怎样正确地设计和操作 |
 | 治理 | 根 [AGENTS.md](AGENTS.md)、[文档标准](docs/AGENTS.md)、[scripts](scripts/README.md)、`.github/workflows/` | 何时做、做没做、格式是否正确 |
-| 模板交付 | [template/](template/README.md) | 可复制到项目根的独立研发骨架、接入说明与许可 |
+| 模板交付 | [template/](template/README.md) | AI 辅助研发协作模板、接入说明与许可 |
 
 对参考体系（DSH）的研究结论见 [对 DSH 开发体系研究](docs/对dsh开发体系研究/README.md)；它记录可复用的设计原则和不采纳的理由，不是本仓库的规则。
 
 ## 模板
 
-[template/](template/README.md) 是可复制到项目根的独立研发骨架，包含 `.agents/`、研发输入与任务骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
+[template/](template/README.md) 是可复制到项目根的 AI 辅助研发协作模板，包含 `.agents/`、研发输入与任务骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
 
 新项目把**内容**复制到项目根，不保留 `template/` 一层；已有项目按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 识别并合并模板文件，不直接覆盖现有核心文件，具体合并与检查规则见 Skill。安装、许可与接入项见[模板 README](template/README.md)。
 
@@ -285,6 +299,6 @@ flowchart TB
 
 ## 入口
 
-遇到具体工作时先按[研发场景与工作路径](#研发场景与工作路径)判断场景与起点。任务边界与授权见根 [AGENTS.md](AGENTS.md)；体系组成、职责边界与信息流见 [体系架构](docs/architecture.md)；文档层级与写作规则见 [文档标准](docs/AGENTS.md)；决策记录规则见 [Agent Note 规则](.agents/notes/README.md)；任务记录规则见 [研发任务规则](研发任务/README.md)；门禁清单与失败语义见 [文档门禁](docs/subsystems/documentation-gates.md)；工具使用与内部设计见 [scripts](scripts/README.md)；模板复制与接入见 [template/](template/README.md)；专项工作流见各 [Skill](.agents/skills/)。
+遇到具体工作时先按[研发场景与工作路径](#研发场景与工作路径)判断场景与起点。任务边界与授权见根 [AGENTS.md](AGENTS.md)；信息分层、职责边界与信息流见 [体系架构](docs/architecture.md)；文档层级与写作规则见 [文档标准](docs/AGENTS.md)；决策记录规则见 [Agent Note 规则](.agents/notes/README.md)；任务记录规则见 [研发任务规则](研发任务/README.md)；门禁清单与失败语义见 [文档门禁](docs/subsystems/documentation-gates.md)；工具使用与内部设计见 [scripts](scripts/README.md)；模板复制与接入见 [template/](template/README.md)；专项工作流见各 [Skill](.agents/skills/)。
 
 安装依赖、门禁与检查的常用命令由根 [AGENTS.md](AGENTS.md) 的命令表维护，全部脚本入口见 [package.json](package.json)；本文件不复述命令，避免产生第二份副本。

@@ -1,7 +1,7 @@
 {
     "name": "agent-dev-template",
     "version": "1.0.0",
-    "description": "面向 AI Agent 辅助软件研发的项目模板。",
+    "description": "AI 辅助研发协作体系（AI-assisted Development Framework）的源仓库与模板。",
     "scripts": {
         "change-scope": "node scripts/change-scope.ts",
         "verify-tasks": "node scripts/verify-tasks.ts",
