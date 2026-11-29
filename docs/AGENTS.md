@@ -37,7 +37,7 @@
 
 放置：bug → 复盘；理由 → Agent Note；流程 → cookbook；类型定义 → subsystems；模块契约 → 模块文档；模块分组 → 模块组文档；常驻指令 → 根 `AGENTS.md` 并附理由链接；按工件区分的评审规则 → `defensive-patterns/`；写代码的设计规则 → `core-guidelines/`；待验证的原始材料 → `研发输入/`；参考体系研究 → [对dsh开发体系研究](对dsh开发体系研究/README.md)。
 
-接管已有项目时，`docs/handover/` 是临时暂存区，不是归属层：文件不声明 `kind`，内容在正式文档或 Agent Note 承接后删除，目录清空后连同根 `AGENTS.md` 的临时链接一起移除；模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
+接管已有项目时，`docs/handover/` 只承接需迁移的旧项目知识，不是归属层，也不是旧文档备份：不声明 `kind`，迁入正式文档或 Agent Note 后删除，目录清空后连同根 `AGENTS.md` 的临时链接移除；模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
 
 <a id="writing-rules"></a>
 ## 写作规则

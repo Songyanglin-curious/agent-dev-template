@@ -63,7 +63,7 @@
 | 咨询、解释机制、调研现状、讨论方案 | 简单问题（只读） | 直接调查或回答，默认只读 | 对话结论；必要时链接现有文档 |
 | 局部缺陷、小修改、机械性编辑 | 简单问题（直接实施） | 直接修改，按变更面选最小检查 | 变更本身；不建任务、不写 Note |
 | 收到需求、缺陷报告或外部资料，需要实施和交付 | 外部需求驱动研发 | `研发输入/`，再整理为任务 | 输入、任务、Note、docs、交付记录 |
-| 从零初始化项目、接管已有项目/旧体系，或用模板接入现有项目 | 项目初始化与接管 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：先识别可核实实现与旧治理入口，再调查、合并模板文件、处理旧资料 | 最小入口与文档、旧体系备份、handover、合并结果、独立 Agent 验收 |
+| 从零初始化项目、接管已有项目/旧体系，或用模板接入现有项目 | 项目初始化与接管 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：先识别可核实实现、旧治理入口与待接管旧项目文档，再调查、合并模板文件、处理旧资料 | 最小入口与文档、旧体系备份、handover、合并结果、独立 Agent 验收 |
 | 问题不明确、影响范围大、方案有争议，或触及跨模块契约、持久化结构 | 复杂问题 | 先建立范围与依据，再调查和决策 | 任务、Agent Note、设计证据、评审结论 |
 | 已有本地变更或 PR 待评审 | 评审 | [code-review](.agents/skills/code-review/SKILL.md) 与 `change-scope` | blocker 与 suggestion 报告 |
 | 准备提交或推送 | 提交前检查 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md) | 最小检查结果与交付说明 |
@@ -134,19 +134,19 @@ flowchart TD
 
 ### 项目初始化与接管
 
-**触发**：从零初始化项目、接管已有项目，或用[模板](template/README.md)接入现有项目；已有项目带着旧 `AGENTS.md`、开发 README、索引或旧流程时，也包括旧体系迁移。
+**触发**：从零初始化项目、接管已有项目，或用[模板](template/README.md)接入现有项目；已有项目带着旧 `AGENTS.md`、开发 README、索引或旧流程，或存在需要筛选接管的旧项目文档时，也包括旧体系迁移与旧项目知识迁移。
 
 **工作路径**
 
-1. **项目识别**：先确认是否存在可核实的实现、是否存在需要退出的旧治理入口，再决定调查、文件合并、备份和 handover 的范围；不按项目年龄或目录数量判断。没有可核实实现时，记录目标、约束与验收方式，建立最小入口，随代码出现再增加模块。
+1. **项目识别**：先确认是否存在可核实的实现、需要退出的旧治理入口和需要筛选接管的旧项目文档，再决定调查、文件合并、备份和 handover 的范围；不按项目年龄或目录数量判断。没有可核实实现时，记录目标、约束与验收方式，建立最小入口，随代码出现再增加模块。
 2. **调查**：按“先全貌、后重点”建立系统地图——先识别目标、入口、组成、依赖和构建测试方式，再围绕主要能力沿真实入口追踪处理、单元交接、数据或状态变化和输出；优先跨模块协作、持久化、外部交互和高风险行为。记录证据与未覆盖范围，旧文档只作线索。
-3. **接入与旧资料**：按 Skill 的模板文件规则新增、合并或保留，不直接覆盖核心文件；旧治理入口移入旧体系备份，根 README 保留并改写，产品说明和在用 CI 不移动；有效但尚未归属的当前事实进入 `docs/handover/`，历史草稿和 AI 中间过程默认不处理。普通文件冲突不进入旧体系迁移。
+3. **接入与旧资料**：按 Skill 的模板文件规则新增、合并或保留，不直接覆盖核心文件；旧治理入口移入旧体系备份，根 README 保留并改写，产品说明和在用 CI 不移动；旧项目文档经筛选、核实后，需要新体系接管的内容进入 `docs/handover/`，历史草稿和 AI 中间过程默认不处理。普通文件冲突不进入旧体系迁移。
 4. **结构与确认**：提出带证据的候选结构；只把影响架构边界、权威归属或迁移范围的取舍交给维护者，确认后建立最小架构、必要模块和子系统文档。
-5. **接管与验收**：迁移事实、清理 handover、运行现有门禁；由独立 Agent 从新入口验证能否定位实现、理解契约、选择验证方式。交付说明列出新增、合并、保留和未接入的内容。
+5. **接管与验收**：迁移旧项目知识、清理 handover、运行现有门禁；由独立 Agent 从新入口验证能否定位实现、理解契约、选择验证方式。交付说明列出新增、合并、保留和未接入的内容。
 
 **必要判断**：责任边界见 [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：Agent 自主调查、合并并在授权范围内建立文档；维护者确认重要架构边界和有争议的权威归属；超出授权的删除、覆盖和外部操作暂停确认。
 
-**信息载体与机制**：[project-onboarding](.agents/skills/project-onboarding/SKILL.md) 是入口；[模板 README](template/README.md) 说明复制与接入步骤；`docs/handover/` 只暂存未归属事实。没有专用门禁，结构受文档门禁和评审约束。
+**信息载体与机制**：[project-onboarding](.agents/skills/project-onboarding/SKILL.md) 是入口；[模板 README](template/README.md) 说明复制与接入步骤；`docs/handover/` 只迁移待接管的旧项目知识。没有专用门禁，结构受文档门禁和评审约束。
 
 **结束条件**：项目识别与文件合并结果写清，旧治理入口退出，handover 清空，门禁通过，独立 Agent 验收完成或标明未执行；交付说明与实际一致。
 
@@ -280,7 +280,7 @@ flowchart TB
 | 范围确认与提交前检查 | 准备提交或推送，或需要确认本次改动范围 | pre-push-checks Skill、`change-scope`、按触及面选择的门禁 | Agent 按需或人工 | 相对基线的 committed、staged、unstaged、untracked 清单；最小检查证据，失败停止 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md)、[scripts](scripts/README.md) |
 | 代码评审 | 有本地变更或 pull request 待评审 | code-review Skill、`change-scope` | Agent 按需；评审结论由人决定是否采纳 | 用证据报告 blocker 与 suggestion，不以清单全勾作为通过条件；评审 Skill 本身不产生门禁状态 | [code-review](.agents/skills/code-review/SKILL.md) |
 | 机械门禁与变更影响 | push 或 pull request；或需要验证当前改动、定位门禁失败 | `docs` 工作流、`test:docs`、`test:notes`、`verify-tasks`、`test:gates`、`test:tools`、`verify-change-docs` | 自动（CI）与本地按需（Agent 或人） | 退出码和可定位诊断；pull request 额外输出变更影响清单，当前规则均为提示级 | [文档门禁](docs/subsystems/documentation-gates.md)、[scripts](scripts/README.md)、[docs workflow](.github/workflows/docs.yml) |
-| 项目初始化与接管 | 从零初始化、接管已有实现/旧体系，或用模板接入 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)、[template/](template/README.md)、`docs/handover/` 临时区 | Agent 按需；Agent 自主调查与文件合并，重要架构边界和权威归属由维护者确认 | 识别工作内容、合并模板文件、隔离旧入口、建立最小文档，独立 Agent 验收后清空 handover | [project-onboarding](.agents/skills/project-onboarding/SKILL.md) |
+| 项目初始化与接管 | 从零初始化、接管已有实现/旧体系，或用模板接入 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)、[template/](template/README.md)、`docs/handover/` 临时区 | Agent 按需；Agent 自主调查与文件合并，重要架构边界和权威归属由维护者确认 | 识别工作内容、合并模板文件、隔离旧入口、迁移旧项目知识、建立最小文档，独立 Agent 验收后清空 handover | [project-onboarding](.agents/skills/project-onboarding/SKILL.md) |
 | 交付与发布 | 任务完成交付；或需要对外发布、部署 | 根 AGENTS 的交付规则、pre-push-checks 的报告要求、人工授权 | 人工授权；交付由执行者报告 | 交付说明列出实际变更、验证、风险与未覆盖项；交付不等于发布，发布另行授权 | [AGENTS.md](AGENTS.md) |
 
 机制可以组合，但不要求全量执行。例如：只改一处模块文档时按 `test:docs` 做结构验证即可；任务归档按任务规则移动文件并运行 `verify-tasks`，不必因此运行全部检查；代码评审本身不会生成自动门禁状态。
