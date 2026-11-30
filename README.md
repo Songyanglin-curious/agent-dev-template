@@ -38,11 +38,13 @@
 | 治理 | 根 [AGENTS.md](AGENTS.md)、[文档标准](docs/AGENTS.md)、[scripts](scripts/README.md)、`.github/workflows/` | 何时做、做没做、格式是否正确 |
 | 模板交付 | [template/](template/README.md) | AI 辅助研发协作模板、接入说明与许可 |
 
+[workbench/](workbench/README.md) 是人的工作台，不属于上述分层：保存常用命令、可执行脚本、流程、资料和账号索引，不是项目事实，不参与门禁扫描；[template/](template/README.md) 只带一份骨架，内容不随模板复制。
+
 对参考体系（DSH）的研究结论见 [对 DSH 开发体系研究](docs/对dsh开发体系研究/README.md)；它记录可复用的设计原则和不采纳的理由，不是本仓库的规则。
 
 ## 模板
 
-[template/](template/README.md) 是可复制到项目根的 AI 辅助研发协作模板，包含 `.agents/`、`dev-inputs/` 与 `dev-tasks/` 骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
+[template/](template/README.md) 是可复制到项目根的 AI 辅助研发协作模板，包含 `.agents/`、`dev-inputs/`、`dev-tasks/` 与 `workbench/` 骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
 
 新项目把**内容**复制到项目根，不保留 `template/` 一层；已有项目按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 识别并合并模板文件，不直接覆盖现有核心文件，具体合并与检查规则见 Skill。安装、许可与接入项见[模板 README](template/README.md)。
 
