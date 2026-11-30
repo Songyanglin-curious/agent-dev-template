@@ -9,7 +9,7 @@
 | 要核对什么 | 本地入口 |
 |---|---|
 | 文档、引用、预算与文档影响 | `pnpm run test:docs`；失败时单独运行下表对应的检查 |
-| 任务状态、位置、必需章节与引用 | `pnpm run verify-tasks`，规则见[研发任务](../../研发任务/README.md) |
+| 任务状态、位置、必需章节与引用 | `pnpm run verify-tasks`，规则见[任务规则](../../dev-tasks/README.md) |
 | Note 分类、格式与归档封印 | `pnpm run test:notes`；分别由 `verify-agent-note-classification`、`verify-agent-note-format`、`verify-archived-agent-notes` 检查，规则见 [Agent Note](../../.agents/notes/README.md) |
 | 改动路径 | `pnpm run change-scope --base <ref>`，将 `<ref>` 替换为项目中可解析的基线 |
 | 门禁或范围工具本身的回归 | `pnpm run test:gates` 或 `pnpm run test:tools`；不是接入项目的业务测试 |
@@ -18,7 +18,7 @@
 
 ## 文档检查范围
 
-常规 Markdown 范围包含根 README 和 AGENTS、`docs/`、Notes、Skills 及代码旁的 README。原始研发输入、依赖目录及冻结的 Note 正文不是待修订的文档；任务和归档分别由其专用门禁检查。各检查进一步按路径、`kind` 或清单选择对象。
+常规 Markdown 范围包含根 README 和 AGENTS、`docs/`、Notes、Skills 及代码旁的 README。原始输入、依赖目录及冻结的 Note 正文不是待修订的文档；任务和归档分别由其专用门禁检查。各检查进一步按路径、`kind` 或清单选择对象。
 
 | 检查 | 对象与判据 |
 |---|---|

@@ -6,7 +6,8 @@
 
 - 调查、研究、讨论默认只读。实施时在明确范围内自主完成必要修改；用户已要求的跨模块契约变更直接做，并分析影响。
 - 若必须改变未获授权的目标、契约或重要约束，先说明原因、影响和方案，暂停确认。交付不等于发布；部署、生产迁移与外部删除另行授权。
-- [研发输入](研发输入/README.md)保留原始依据，[研发任务](研发任务/README.md)记录本次范围与交付，[Agent Note](.agents/notes/README.md)保留长期理由，[项目文档](docs/AGENTS.md)描述当前事实。用链接关联，不复制正文。
+- [dev-inputs](dev-inputs/README.md)保留原始依据，[dev-tasks](dev-tasks/README.md)记录本次范围与交付，[Agent Note](.agents/notes/README.md)保留长期理由，[项目文档](docs/AGENTS.md)描述当前事实。用链接关联，不复制正文。
+- 机器契约是封闭集合，见 [governance-paths](scripts/governance-paths.ts)：其中的目录名与 `status` 用英文；集合外的名称与正文用中文。
 
 ## 同一次变更的触发项
 

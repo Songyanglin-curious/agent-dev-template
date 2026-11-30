@@ -12,7 +12,7 @@
 
 | 层 | 归属 | 回答的问题 | 生命周期 |
 |---|---|---|---|
-| 研发输入 | `研发输入/` | 为什么要做、依据什么、外部约束是什么 | 随需求变化，可整份删除 |
+| dev-inputs | `dev-inputs/` | 为什么要做、依据什么、外部约束是什么 | 随需求变化，可整份删除 |
 | 研发演进 | `.agents/notes/` | 选择什么方案、放弃了什么、代价是什么 | proposed → implemented → archived；rejected 作为护栏 |
 | 系统认知 | [architecture](architecture.md)、[subsystems](subsystems/README.md)、模块 README、[持久化记录](persistence-changes/README.md) | 当前系统由什么组成、具有什么契约、如何演进 | 持续同步，只描述现状 |
 | 工程知识 | [core-guidelines](core-guidelines/README.md)、[defensive-patterns](defensive-patterns/README.md)、[cookbook](cookbook/README.md)、[postmortem](postmortem/README.md)、Skills | 应该怎样设计、修改前检查什么、步骤是什么、事故如何发生 | 按需增删，由评审与门禁维护 |
@@ -31,8 +31,8 @@
 
 研发信息在四层之间流动，并有两个回环：验证发现的问题回到实施，沉淀出的经验回到下一次定位。
 
-1. **输入**：需求、缺陷和外部约束进入 `研发输入/`，保留原文、来源和约束；它是外部要求，不是已确认决策。
-2. **任务**：目标、范围、验收和约束记入 `研发任务/进行中/`；简单任务可以只在对话中完成。任务范围是实施边界，原始输入、任务和 Agent Note 用链接关联，不建 Issue 系统。
+1. **输入**：需求、缺陷和外部约束进入 `dev-inputs/`，保留原文、来源和约束；它是外部要求，不是已确认决策。
+2. **任务**：目标、范围、验收和约束记入 `dev-tasks/active/`；简单任务可以只在对话中完成。任务范围是实施边界，原始输入、任务和 Agent Note 用链接关联，不建 Issue 系统。
 3. **决策**：存在长期取舍、被否决方案或跨模块影响时，在 `.agents/notes/` 建立 proposed 或 implemented 记录；机械性或局部修改不立记录。
 4. **实施与同步**：代码、测试、配置和文档在同一次变更中完成；按根 `AGENTS.md` 的触发表更新系统认知与决策记录。
 5. **验证与交付**：按变更范围选择检查；任务文件记录实际交付、验证和遗留，交付说明按事实报告；交付不等于发布。可复用的经验再进入准则、防御模式、cookbook 或 Skill。
@@ -43,8 +43,8 @@
 
 | 路径 | 归属的事实 | 维护入口 |
 |---|---|---|
-| `研发输入/` | 原始需求、外部资料、梳理草稿 | 同目录 README |
-| `研发任务/` | 当前任务目标、范围、进展与交付 | [任务规则](../研发任务/README.md) |
+| `dev-inputs/` | 原始需求、外部资料、梳理草稿 | 同目录 README |
+| `dev-tasks/` | 当前任务目标、范围、进展与交付 | [任务规则](../dev-tasks/README.md) |
 | `.agents/notes/` | 设计问题、方案、取舍、后果 | [Agent Note 规则](../.agents/notes/README.md) |
 | `docs/architecture.md` | 整体组成、依赖方向、扩展点 | 本页 |
 | `docs/subsystems/` | 能力语义、类型契约、重要机制 | [子系统索引](subsystems/README.md) |
@@ -56,7 +56,7 @@
 | `docs/persistence-changes/` | 持久化格式的历史结构与兼容决策 | [记录规则](persistence-changes/README.md) |
 | `docs/对dsh开发体系研究/` | 对参考体系的机制、证据与可复用原则 | [研究索引](对dsh开发体系研究/README.md) |
 | `.agents/skills/` | 场景工作流与判断标准 | 各 Skill 的 `SKILL.md` |
-| `scripts/` | 可机械判定的结构约束（文档、任务） | [文档门禁](subsystems/documentation-gates.md)、[任务规则](../研发任务/README.md) |
+| `scripts/` | 可机械判定的结构约束（文档、任务） | [文档门禁](subsystems/documentation-gates.md)、[任务规则](../dev-tasks/README.md) |
 | `template/` | AI 辅助研发协作模板 | [模板 README](../template/README.md) |
 
 ## 关键机制
@@ -76,4 +76,4 @@
 
 ## 边界
 
-本仓库不建立文档网站、不做双语文档配对、不检查文档中的类型与源码等价，也不内建 Issue、PR 生命周期、任务看板或自动状态流转。`研发任务/` 只记录本地任务目标、范围、进展和交付，终态归档；它不承担决策理由，也不替代 Agent Note。
+本仓库不建立文档网站、不做双语文档配对、不检查文档中的类型与源码等价，也不内建 Issue、PR 生命周期、任务看板或自动状态流转。`dev-tasks/` 只记录本地任务目标、范围、进展和交付，终态归档；它不承担决策理由，也不替代 Agent Note。

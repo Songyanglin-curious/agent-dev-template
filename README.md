@@ -30,8 +30,8 @@
 
 | 部分 | 目录 | 负责 |
 |---|---|---|
-| 研发输入 | [研发输入/](研发输入/README.md) | 原始需求、外部约束、参考资料、梳理草稿 |
-| 研发任务 | [研发任务/](研发任务/README.md) | 当前任务目标、范围、进展、交付与归档 |
+| dev-inputs | [dev-inputs/](dev-inputs/README.md) | 原始需求、外部约束、参考资料、梳理草稿 |
+| dev-tasks | [dev-tasks/](dev-tasks/README.md) | 当前任务目标、范围、进展、交付与归档 |
 | 研发演进 | [.agents/notes/](.agents/notes/README.md) | 问题、方案、决策、取舍、否决与归档 |
 | 系统认知 | [架构](docs/architecture.md)、[子系统](docs/subsystems/README.md)、模块 README、[持久化记录](docs/persistence-changes/README.md) | 当前系统是什么样 |
 | 工程知识 | [核心准则](docs/core-guidelines/README.md)、[防御性模式](docs/defensive-patterns/README.md)、[cookbook](docs/cookbook/README.md)、[复盘](docs/postmortem/README.md)、`.agents/skills/` | 怎样正确地设计和操作 |
@@ -42,7 +42,7 @@
 
 ## 模板
 
-[template/](template/README.md) 是可复制到项目根的 AI 辅助研发协作模板，包含 `.agents/`、研发输入与任务骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
+[template/](template/README.md) 是可复制到项目根的 AI 辅助研发协作模板，包含 `.agents/`、`dev-inputs/` 与 `dev-tasks/` 骨架、`docs/`、`scripts/`、治理工具依赖与接入说明；不包含业务代码、技术栈构建、CI 或发布流程。
 
 新项目把**内容**复制到项目根，不保留 `template/` 一层；已有项目按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 识别并合并模板文件，不直接覆盖现有核心文件，具体合并与检查规则见 Skill。安装、许可与接入项见[模板 README](template/README.md)。
 
@@ -62,8 +62,8 @@
 |---|---|---|---|
 | 咨询、解释机制、调研现状、讨论方案 | 简单问题（只读） | 直接调查或回答，默认只读 | 对话结论；必要时链接现有文档 |
 | 局部缺陷、小修改、机械性编辑 | 简单问题（直接实施） | 直接修改，按变更面选最小检查 | 变更本身；不建任务、不写 Note |
-| 收到需求、缺陷报告或外部资料，需要实施和交付 | 外部需求驱动研发 | `研发输入/`，再整理为任务 | 输入、任务、Note、docs、交付记录 |
-| 从零初始化项目、接管已有项目/旧体系，或用模板接入现有项目 | 项目初始化与接管 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：先识别可核实实现、旧治理入口与待接管旧项目文档，再调查、合并模板文件、处理旧资料 | 最小入口与文档、旧体系备份、handover、合并结果、独立 Agent 验收 |
+| 收到需求、缺陷报告或外部资料，需要实施和交付 | 外部需求驱动研发 | `dev-inputs/`，再整理为任务 | 输入、任务、Note、docs、交付记录 |
+| 从零初始化项目、接管已有项目/旧体系，或用模板接入现有项目 | 项目初始化与接管 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：先识别可核实实现、旧治理入口与待接管旧项目知识，再枚举知识项、调查、合并模板文件、处理旧资料 | 最小入口与文档、旧体系备份、知识项清单与处置、合并结果、独立 Agent 验收 |
 | 问题不明确、影响范围大、方案有争议，或触及跨模块契约、持久化结构 | 复杂问题 | 先建立范围与依据，再调查和决策 | 任务、Agent Note、设计证据、评审结论 |
 | 已有本地变更或 PR 待评审 | 评审 | [code-review](.agents/skills/code-review/SKILL.md) 与 `change-scope` | blocker 与 suggestion 报告 |
 | 准备提交或推送 | 提交前检查 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md) | 最小检查结果与交付说明 |
@@ -80,19 +80,19 @@
 
 **工作路径**
 
-1. **保存原始输入**：原始材料放 [研发输入](研发输入/README.md)，按来源或主题分目录，保留原文件名、来源与版本或链接。它回答“依据什么”，不是已确认的决策；没有外部材料的内部目标不必造一份输入，直接在任务里写目标。
-2. **整理任务**：通过对话把材料收敛为目标、范围、验收、不做和关联输入。需要跨回合、并记录范围、进展和交付时，按 [task-management](.agents/skills/task-management/SKILL.md) 在 `研发任务/进行中/` 建一份任务文件并链接输入；目标明确、一次能完成的工作可以直接在对话里做，并在交付说明中报告。
+1. **保存原始输入**：原始材料放 [dev-inputs](dev-inputs/README.md)，按来源或主题分目录，保留原文件名、来源与版本或链接。它回答“依据什么”，不是已确认的决策；没有外部材料的内部目标不必造一份输入，直接在任务里写目标。
+2. **整理任务**：通过对话把材料收敛为目标、范围、验收、不做和关联输入。需要跨回合、并记录范围、进展和交付时，按 [task-management](.agents/skills/task-management/SKILL.md) 在 `dev-tasks/active/` 建一份任务文件并链接输入；目标明确、一次能完成的工作可以直接在对话里做，并在交付说明中报告。
 3. **调查与设计**：默认只读。读根 [AGENTS.md](AGENTS.md)、[体系架构](docs/architecture.md)、相关 [子系统](docs/subsystems/README.md)、模块文档和已有 Agent Note；以代码、测试、配置和实际行为取证，不按目录名或旧文档推断。长期取舍、被否决方案或跨模块影响写 [Agent Note](.agents/notes/README.md)；当前系统事实写进 `docs/` 或模块 README；无法确认的事项记为缺口。
 4. **实施**：在任务范围内自主完成必要修改。用户明确要求的跨模块契约变更直接实施并做影响分析；发现必须改变用户未要求的契约、目标或重要约束时暂停，说明原因、影响和方案。同一次变更按根 AGENTS 触发表同步 Note、docs、模块文档和持久化记录，并完成触发表要求的检查。
 5. **验证**：按变更面选择最小检查（见 [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md) 的映射表）。文档与链接用 `test:docs`，Agent Note 用 `test:notes`，门禁脚本用 `test:gates` 加受影响门禁，代码用拥有该行为的聚焦测试。失败停止，不把未执行的检查报告为通过；`verify-change-docs` 按路径列出本次变更的文档归属，当前规则均为提示级，不阻断。
-6. **交付**：任务文件写最终交付结果、验证结果和遗留问题，`status` 改为 `已交付`，移到 `研发任务/归档/已交付/` 并运行 `pnpm run verify-tasks`；没有任务文件时，在交付说明中报告实际变更、命令与结果、风险和未覆盖项。交付不等于发布。
-7. **收尾与归档**：被采纳的输入用相对链接关联任务或 Note 的 `## Problem` 并说明采纳范围，不在原文件追加结论；失效输入整份删除或移入按需建立的归档子目录。终态任务不回到 `进行中/`，需要继续时新建任务并把旧任务标为 `已替代`。Agent Note 按被取代关系归档、合并或删除。
+6. **交付**：任务文件写最终交付结果、验证结果和遗留问题，`status` 改为 `delivered`，移到 `dev-tasks/archive/delivered/` 并运行 `pnpm run verify-tasks`；没有任务文件时，在交付说明中报告实际变更、命令与结果、风险和未覆盖项。交付不等于发布。
+7. **收尾与归档**：被采纳的输入用相对链接关联任务或 Note 的 `## Problem` 并说明采纳范围，不在原文件追加结论；失效输入整份删除或移入按需建立的归档子目录。终态任务不回到 `active/`，需要继续时新建任务并把旧任务标为 `superseded`。Agent Note 按被取代关系归档、合并或删除。
 
 ```mermaid
 flowchart TD
-    In["外部需求或资料"] --> Save["保存原始输入<br/>研发输入/"]
+    In["外部需求或资料"] --> Save["保存原始输入<br/>dev-inputs/"]
     Save --> Form{"需要跨回合记录范围与交付?"}
-    Form -- "是" --> Task["研发任务/进行中/"]
+    Form -- "是" --> Task["dev-tasks/active/"]
     Form -- "否" --> Chat["对话中完成"]
     Task --> Investigate["调查与设计<br/>默认只读"]
     Chat --> Investigate
@@ -106,7 +106,7 @@ flowchart TD
     Verify --> Fail{"检查通过?"}
     Fail -- "否" --> Impl
     Fail -- "是" --> Deliver{"有任务文件?"}
-    Deliver -- "是" --> Archive["填写交付与验证<br/>归档/已交付/ 并运行 verify-tasks"]
+    Deliver -- "是" --> Archive["填写交付与验证<br/>archive/delivered/ 并运行 verify-tasks"]
     Deliver -- "否" --> Report["交付说明"]
     Archive --> InputLife["输入：采纳后链接，失效删除或归档"]
     Report --> InputLife
@@ -122,33 +122,33 @@ flowchart TD
 
 | 载体 | 何时使用 | 结束时 |
 |---|---|---|
-| [研发输入](研发输入/README.md) | 保存外部原文、来源和约束 | 被采纳后链接；失效删除或归档 |
-| [研发任务](研发任务/README.md) | 记录目标、范围、验收、进展和交付 | 终态归档，是唯一的交付记录 |
+| [dev-inputs](dev-inputs/README.md) | 保存外部原文、来源和约束 | 被采纳后链接；失效删除或归档 |
+| [dev-tasks](dev-tasks/README.md) | 记录目标、范围、验收、进展和交付 | 终态归档，是唯一的交付记录 |
 | [Agent Note](.agents/notes/README.md) | 长期取舍、替代方案、后果和必需验证 | 保持活跃，或被取代、归档、删除 |
 | `docs/` 与模块 README | 描述当前系统事实 | 随行为持续同步 |
 | 任务文件或交付说明 | 写出实际交付与验证结果 | 随任务归档，不另建交付报告 |
 
-**机制调用**：必须项是建了任务就按 [任务规则](研发任务/README.md) 维护并运行 `verify-tasks`，改了 Note 就满足 [Note 规则](.agents/notes/README.md) 并运行 `test:notes`，改了文档就运行 `test:docs`，同一次变更完成根 AGENTS 触发表要求的同步。按需项是 Skills（`task-management`、`doc-writing`、`prose-standard`、`code-review`、`pre-push-checks`、`archive-agent-notes`）与 `change-scope`。宿主依赖是 Skills 是否加载和 CI 是否运行；门禁覆盖不到的内容由评审判断。
+**机制调用**：必须项是建了任务就按 [任务规则](dev-tasks/README.md) 维护并运行 `verify-tasks`，改了 Note 就满足 [Note 规则](.agents/notes/README.md) 并运行 `test:notes`，改了文档就运行 `test:docs`，同一次变更完成根 AGENTS 触发表要求的同步。按需项是 Skills（`task-management`、`doc-writing`、`prose-standard`、`code-review`、`pre-push-checks`、`archive-agent-notes`）与 `change-scope`。宿主依赖是 Skills 是否加载和 CI 是否运行；门禁覆盖不到的内容由评审判断。
 
 **结束条件**：目标范围完成、按面检查通过、交付与验证记录写实、任务归档、输入和 Note 完成相应处理。未完成项、未验证项和暂缓项必须写明；交付完成不等于发布；仍有效的系统事实留在 `docs/`，仍有指导价值的决策理由留在 Agent Note。
 
 ### 项目初始化与接管
 
-**触发**：从零初始化项目、接管已有项目，或用[模板](template/README.md)接入现有项目；已有项目带着旧 `AGENTS.md`、开发 README、索引或旧流程，或存在需要筛选接管的旧项目文档时，也包括旧体系迁移与旧项目知识迁移。
+**触发**：从零初始化项目、接管已有项目，或用[模板](template/README.md)接入现有项目；已有项目带着旧 `AGENTS.md`、开发 README、索引或旧流程，或存在需要筛选接管的旧项目知识时，也包括旧体系迁移与旧项目知识接管。
 
 **工作路径**
 
-1. **项目识别**：先确认是否存在可核实的实现、需要退出的旧治理入口和需要筛选接管的旧项目文档，再决定调查、文件合并、备份和 handover 的范围；不按项目年龄或目录数量判断。没有可核实实现时，记录目标、约束与验收方式，建立最小入口，随代码出现再增加模块。
+1. **项目识别**：先确认是否存在可核实的实现、需要退出的旧治理入口和需要筛选接管的旧项目知识，再决定调查、文件合并、备份和知识项枚举的范围；不按项目年龄或目录数量判断。没有可核实实现时，记录目标、约束与验收方式，建立最小入口，随代码出现再增加模块。
 2. **调查**：按“先全貌、后重点”建立系统地图——先识别目标、入口、组成、依赖和构建测试方式，再围绕主要能力沿真实入口追踪处理、单元交接、数据或状态变化和输出；优先跨模块协作、持久化、外部交互和高风险行为。记录证据与未覆盖范围，旧文档只作线索。
-3. **接入与旧资料**：按 Skill 的模板文件规则新增、合并或保留，不直接覆盖核心文件；旧治理入口移入旧体系备份，根 README 保留并改写，产品说明和在用 CI 不移动；旧项目文档经筛选、核实后，需要新体系接管的内容先进入 `docs/handover/`，结构确认后再按正式归属规则迁出，历史草稿和 AI 中间过程默认不处理。普通文件冲突不进入旧体系迁移。
+3. **接入与旧资料**：按 Skill 的模板文件规则新增、合并或保留，不直接覆盖核心文件；旧治理入口移入旧体系备份，根 README 保留并改写，产品说明和在用 CI 不移动；旧项目知识先枚举为知识项进入 `docs/handover/`，在区内核实，结构确认后逐项承接或退役，历史草稿和 AI 中间过程默认不处理。普通文件冲突不进入旧体系迁移。
 4. **结构与确认**：提出带证据的候选结构；只把影响架构边界、权威归属或迁移范围的取舍交给维护者，确认后建立最小架构、必要模块和子系统文档。
-5. **接管与验收**：从 handover 迁出并完成正式归属、清理 handover、运行现有门禁；由独立 Agent 从新入口验证能否定位实现、理解契约、选择验证方式。交付说明列出新增、合并、保留和未接入的内容。
+5. **接管与验收**：逐项承接或退役知识项、清理 handover、运行现有门禁；由独立 Agent 从新入口验证能否定位实现、理解契约、选择验证方式，并盲答抽样知识项。交付说明列出新增、合并、保留和未接入的内容。
 
 **必要判断**：责任边界见 [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：Agent 自主调查、合并并在授权范围内建立文档；维护者确认重要架构边界和有争议的权威归属；超出授权的删除、覆盖和外部操作暂停确认。
 
-**信息载体与机制**：[project-onboarding](.agents/skills/project-onboarding/SKILL.md) 是入口；[模板 README](template/README.md) 说明复制与接入步骤；`docs/handover/` 是接管期第一落点，迁出后才进入正式归属。没有专用门禁，结构受文档门禁和评审约束。
+**信息载体与机制**：[project-onboarding](.agents/skills/project-onboarding/SKILL.md) 是入口；[模板 README](template/README.md) 说明复制与接入步骤；`docs/handover/` 是旧项目知识的接管区，核实在区内进行，承接或退役后删除。没有专用门禁，结构受文档门禁和评审约束。
 
-**结束条件**：项目识别与文件合并结果写清，旧治理入口退出，筛选出的旧知识完成正式归属、handover 清空，门禁通过，独立 Agent 验收完成或标明未执行；交付说明与实际一致。
+**结束条件**：项目识别与文件合并结果写清，旧治理入口退出，知识项全部承接或退役并留判定，门禁通过，独立 Agent 验收完成或标明未执行；交付说明与实际一致，未处置完时写“部分接管”。
 
 ### 简单问题
 
@@ -270,7 +270,7 @@ flowchart TB
 
 | 研发活动 | 触发条件 | 承担机制 | 执行方式 | 执行结果 | 详细入口 |
 |---|---|---|---|---|---|
-| 任务生命周期 | 需要把输入或对话整理成任务，或任务交付、放弃、被替代 | task-management Skill、研发任务规则、`verify-tasks` | Agent 按需；门禁可本地或 CI 执行 | 一份任务文件位于 `研发任务/进行中/` 或 `研发任务/归档/` 下的对应目录，状态、章节与引用通过结构检查 | [任务规则](研发任务/README.md)、[task-management](.agents/skills/task-management/SKILL.md) |
+| 任务生命周期 | 需要把输入或对话整理成任务，或任务交付、放弃、被替代 | task-management Skill、dev-tasks 规则、`verify-tasks` | Agent 按需；门禁可本地或 CI 执行 | 一份任务文件位于 `dev-tasks/active/` 或 `dev-tasks/archive/` 下的对应目录，状态、章节与引用通过结构检查 | [任务规则](dev-tasks/README.md)、[task-management](.agents/skills/task-management/SKILL.md) |
 | 文档编写与体系同步 | 新增或修改 README、模块文档或 `docs/` 页面 | [文档标准](docs/AGENTS.md)、doc-writing、prose-standard、`test:docs` | Agent 按需；门禁可本地或 CI 执行 | 文档按层级放置，入站链接同步，结构门禁通过 | [文档标准](docs/AGENTS.md)、[doc-writing](.agents/skills/doc-writing/SKILL.md)、[prose-standard](.agents/skills/prose-standard/SKILL.md) |
 | 设计决策留存 | 出现长期取舍、被否决方案或跨模块影响 | [Agent Note 规则](.agents/notes/README.md)、archive-agent-notes、`test:notes` | Agent 按需；门禁可本地或 CI 执行 | 生命周期目录中的 Note 或冻结归档；状态与格式通过检查，归档记录另校验冻结 hash | [Agent Note 规则](.agents/notes/README.md)、[archive-agent-notes](.agents/skills/archive-agent-notes/SKILL.md) |
 | 缺陷复盘与防御模式 | 修复隐蔽、系统性或重复发现成本高的缺陷 | 根 AGENTS 触发表、复盘、防御性模式 | Agent 按需 | 复盘记录与对应的防御性模式；没有专用门禁，仅受通用文档结构检查 | [复盘](docs/postmortem/README.md)、[防御性模式](docs/defensive-patterns/README.md) |
@@ -280,7 +280,7 @@ flowchart TB
 | 范围确认与提交前检查 | 准备提交或推送，或需要确认本次改动范围 | pre-push-checks Skill、`change-scope`、按触及面选择的门禁 | Agent 按需或人工 | 相对基线的 committed、staged、unstaged、untracked 清单；最小检查证据，失败停止 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md)、[scripts](scripts/README.md) |
 | 代码评审 | 有本地变更或 pull request 待评审 | code-review Skill、`change-scope` | Agent 按需；评审结论由人决定是否采纳 | 用证据报告 blocker 与 suggestion，不以清单全勾作为通过条件；评审 Skill 本身不产生门禁状态 | [code-review](.agents/skills/code-review/SKILL.md) |
 | 机械门禁与变更影响 | push 或 pull request；或需要验证当前改动、定位门禁失败 | `docs` 工作流、`test:docs`、`test:notes`、`verify-tasks`、`test:gates`、`test:tools`、`verify-change-docs` | 自动（CI）与本地按需（Agent 或人） | 退出码和可定位诊断；pull request 额外输出变更影响清单，当前规则均为提示级 | [文档门禁](docs/subsystems/documentation-gates.md)、[scripts](scripts/README.md)、[docs workflow](.github/workflows/docs.yml) |
-| 项目初始化与接管 | 从零初始化、接管已有实现/旧体系，或用模板接入 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)、[template/](template/README.md)、`docs/handover/` 临时区 | Agent 按需；Agent 自主调查与文件合并，重要架构边界和权威归属由维护者确认 | 识别工作内容、合并模板文件、隔离旧入口、经 handover 完成旧知识正式归属、建立最小文档，独立 Agent 验收后清空 handover | [project-onboarding](.agents/skills/project-onboarding/SKILL.md) |
+| 项目初始化与接管 | 从零初始化、接管已有实现/旧体系，或用模板接入 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)、[template/](template/README.md)、`docs/handover/` 知识接管区 | Agent 按需；Agent 自主调查与文件合并，重要架构边界和权威归属由维护者确认 | 识别工作内容、合并模板文件、隔离旧入口、枚举知识项并逐项承接或退役、建立最小文档，独立 Agent 验收后移除 handover | [project-onboarding](.agents/skills/project-onboarding/SKILL.md) |
 | 交付与发布 | 任务完成交付；或需要对外发布、部署 | 根 AGENTS 的交付规则、pre-push-checks 的报告要求、人工授权 | 人工授权；交付由执行者报告 | 交付说明列出实际变更、验证、风险与未覆盖项；交付不等于发布，发布另行授权 | [AGENTS.md](AGENTS.md) |
 
 机制可以组合，但不要求全量执行。例如：只改一处模块文档时按 `test:docs` 做结构验证即可；任务归档按任务规则移动文件并运行 `verify-tasks`，不必因此运行全部检查；代码评审本身不会生成自动门禁状态。
@@ -299,6 +299,6 @@ flowchart TB
 
 ## 入口
 
-遇到具体工作时先按[研发场景与工作路径](#研发场景与工作路径)判断场景与起点。任务边界与授权见根 [AGENTS.md](AGENTS.md)；信息分层、职责边界与信息流见 [体系架构](docs/architecture.md)；文档层级与写作规则见 [文档标准](docs/AGENTS.md)；决策记录规则见 [Agent Note 规则](.agents/notes/README.md)；任务记录规则见 [研发任务规则](研发任务/README.md)；门禁清单与失败语义见 [文档门禁](docs/subsystems/documentation-gates.md)；工具使用与内部设计见 [scripts](scripts/README.md)；模板复制与接入见 [template/](template/README.md)；专项工作流见各 [Skill](.agents/skills/)。
+遇到具体工作时先按[研发场景与工作路径](#研发场景与工作路径)判断场景与起点。任务边界与授权见根 [AGENTS.md](AGENTS.md)；信息分层、职责边界与信息流见 [体系架构](docs/architecture.md)；文档层级与写作规则见 [文档标准](docs/AGENTS.md)；决策记录规则见 [Agent Note 规则](.agents/notes/README.md)；任务记录规则见 [任务规则](dev-tasks/README.md)；门禁清单与失败语义见 [文档门禁](docs/subsystems/documentation-gates.md)；工具使用与内部设计见 [scripts](scripts/README.md)；模板复制与接入见 [template/](template/README.md)；专项工作流见各 [Skill](.agents/skills/)。
 
 安装依赖、门禁与检查的常用命令由根 [AGENTS.md](AGENTS.md) 的命令表维护，全部脚本入口见 [package.json](package.json)；本文件不复述命令，避免产生第二份副本。

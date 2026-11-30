@@ -4,7 +4,7 @@ Status: proposed
 
 ## Problem
 
-第一版已实现 `change-scope`、`code-review`、`pre-push-checks` 和 `project-onboarding`，并修正 `verify-repository-references` 对 `研发输入/` 的扫描范围。剩余能力仍有缺口：持久化兼容、门禁失败路径、零语料门禁、文档同步强制力、模块/子系统验证、任务说明、发布部署和 Skill 调用证据。
+第一版已实现 `change-scope`、`code-review`、`pre-push-checks` 和 `project-onboarding`，并修正 `verify-repository-references` 对 `dev-inputs/` 的扫描范围。剩余能力仍有缺口：持久化兼容、门禁失败路径、零语料门禁、文档同步强制力、模块/子系统验证、任务说明、发布部署和 Skill 调用证据。
 
 现在直接补齐这些剩余能力会扩大改动范围，也容易在没有真实使用场景时制造空 Skill、空检查或空文档。需要先把差距登记为候选，由维护者判断优先级和触发条件。
 
@@ -28,7 +28,7 @@ Status: proposed
 - **待研究**：需要真实场景或 DSH 对照，暂不实施。
 - **暂不需要**：当前模板阶段没有通用需求，或依赖具体项目形态。
 
-本轮已实现：`change-scope` 工具；`code-review`、`pre-push-checks`、`project-onboarding` Skills；`verify-repository-references` 排除 `研发输入/` 并补测试；空语料计数可见性由六个门禁输出和 `test:gates` 回归测试覆盖；`研发任务/`、`task-management` Skill 和 `verify-tasks` 门禁。Git 推送与历史边界已写入 `pre-push-checks`，仍需真实远端验证。
+本轮已实现：`change-scope` 工具；`code-review`、`pre-push-checks`、`project-onboarding` Skills；`verify-repository-references` 排除 `dev-inputs/` 并补测试；空语料计数可见性由六个门禁输出和 `test:gates` 回归测试覆盖；`dev-tasks/`、`task-management` Skill 和 `verify-tasks` 门禁。Git 推送与历史边界已写入 `pre-push-checks`，仍需真实远端验证。
 
 这些候选的共同边界是：只有出现明确触发场景、需要多步判断、会重复出现，并且现有规则或文档无法承载时，才建立新的 Skill 或 Script。一个风险点不自动对应一个 Skill。
 

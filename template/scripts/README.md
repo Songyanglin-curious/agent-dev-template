@@ -10,7 +10,7 @@ kind: "module"
 
 ## 能力说明
 
-门禁覆盖文档元数据与模块关联、链接与锚点、段落换行、提交号引用、字数预算、持久化记录、生成区域、研发任务和 Agent Note 分类与归档；`change-scope` 报告相对基线的已提交、暂存、未暂存与未跟踪路径；关键检查与工具配有失败路径测试。
+门禁覆盖文档元数据与模块关联、链接与锚点、段落换行、提交号引用、字数预算、持久化记录、生成区域、任务和 Agent Note 分类与归档；`change-scope` 报告相对基线的已提交、暂存、未暂存与未跟踪路径；关键检查与工具配有失败路径测试。
 
 ### 适用场景
 
@@ -70,7 +70,7 @@ pnpm run verify-change-docs --list-rules
 
 ### 依赖关系
 
-入口脚本依赖 `doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`；这些模块只依赖 Node 标准库与 `mdast`、`js-yaml` 依赖。门禁之间不互相导入，避免检查顺序影响结果。
+入口脚本依赖 `governance-paths.ts`、`doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`；这些模块只依赖 Node 标准库与 `mdast`、`js-yaml` 依赖。门禁之间不互相导入，避免检查顺序影响结果。
 
 ### 源码导航
 
@@ -85,11 +85,11 @@ pnpm run verify-change-docs --list-rules
 | `verify-generated-docs.ts` | 生成区域标记与生产者声明 |
 | `verify-md-wrap.ts`、`verify-md-links.ts` | 段落物理行、相对链接与锚点 |
 | `verify-repository-references.ts` | 维护文件中的 commit 标识 |
-| `verify-tasks.ts` | 研发任务目录、状态、章节与本地引用 |
+| `verify-tasks.ts` | 任务目录、状态、章节与本地引用 |
 | `verify-doc-budgets.ts` | 常驻文档字数上限 |
 | `verify-agent-note-classification.ts`、`verify-agent-note-format.ts`、`verify-archived-agent-notes.ts` | Agent Note 结构、格式与冻结归档 |
 | `verify-change-docs.ts`、`change-scope.ts` | 变更影响清单与变更范围报告 |
-| `doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts`、`archived-agent-notes.ts` | 共享解析与遍历 |
+| `governance-paths.ts`、`doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts`、`archived-agent-notes.ts` | 共享路径标识符、解析与遍历 |
 | `tests/gates.test.ts`、`tests/change-scope.test.ts` | 门禁与范围工具的失败路径测试 |
 
 </details>

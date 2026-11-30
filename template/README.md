@@ -17,8 +17,8 @@
 |---|---|
 | 询问机制、调查或讨论 | 默认只读；给出有依据的答复和未知项，不建任务或 Note。 |
 | 一次可完成的局部修改 | 直接实施，跑受影响的检查；交付时说明结果。 |
-| 收到外部需求或约束 | 原文放[研发输入](研发输入/README.md)。需要跨回合管理时按[任务规则](研发任务/README.md)记目标、范围、验收并链接输入；内部目标不必造输入。交付、放弃或被替代时移动同一份任务文件并校验。 |
-| 初始化新项目、接管已有项目/旧体系，或用模板接入现有项目 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 识别可核实实现与旧治理入口，再调查、合并模板文件、处理旧资料；重要架构边界和有争议的权威归属由维护者确认。 |
+| 收到外部需求或约束 | 原文放[dev-inputs](dev-inputs/README.md)。需要跨回合管理时按[任务规则](dev-tasks/README.md)记目标、范围、验收并链接输入；内部目标不必造输入。交付、放弃或被替代时移动同一份任务文件并校验。 |
+| 初始化新项目、接管已有项目/旧体系，或用模板接入现有项目 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 识别可核实实现、旧治理入口与待接管旧项目知识，再枚举知识项、调查、合并模板文件、处理旧资料；重要架构边界和有争议的权威归属由维护者确认。 |
 | 复杂改动或长期设计取舍 | 先查[架构](docs/architecture.md)、子系统和现有决策。需要记录「为什么不选另一方案」时写 [Agent Note](.agents/notes/README.md)，不是每次改动的审批环节；过时决策按[归档规则](.agents/skills/archive-agent-notes/SKILL.md)处理。 |
 | 修改当前行为、契约或文档 | 依[文档标准](docs/AGENTS.md)同步事实；[doc-writing](.agents/skills/doc-writing/SKILL.md)提供五类文档骨架，[prose-standard](.agents/skills/prose-standard/SKILL.md)处理文字契约，[trim-cot-leakage](.agents/skills/trim-cot-leakage/SKILL.md)用于清理失效的推理记录。 |
 | 修复系统性缺陷或沉淀可重复操作 | 事故经过进[复盘](docs/postmortem/README.md)，如何避免同类错误进[防御模式](docs/defensive-patterns/README.md)，重复设计选择进[核心准则](docs/core-guidelines/README.md)，已验证步骤进 [cookbook](docs/cookbook/README.md)。 |

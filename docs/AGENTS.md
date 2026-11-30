@@ -4,7 +4,7 @@
 
 ## 文档结构
 
-这些规则适用于面向人的文档；[Agent Note](../.agents/notes/README.md) 按自己的格式规则维护，[研发输入](../研发输入/README.md) 不属于常驻文档。[复盘](postmortem/README.md) 是限定于单次事件的参考；按时序记录的是证据，不是教学顺序。文档的主题和树中位置决定其范围：以合适的细节描述它自己的主题，直接子项只按用途、职责和高层行为描述；更低层的细节链接到负责它的子页面。文档类型不会扩大该范围。参考只有关于自身主题时才可以穷举。测试机制、fixture 和测试框架属于最低的归属层级；更高层文档链接到那里。
+这些规则适用于面向人的文档；[Agent Note](../.agents/notes/README.md) 按自己的格式规则维护，[dev-inputs](../dev-inputs/README.md) 不属于常驻文档。[复盘](postmortem/README.md) 是限定于单次事件的参考；按时序记录的是证据，不是教学顺序。文档的主题和树中位置决定其范围：以合适的细节描述它自己的主题，直接子项只按用途、职责和高层行为描述；更低层的细节链接到负责它的子页面。文档类型不会扩大该范围。参考只有关于自身主题时才可以穷举。测试机制、fixture 和测试框架属于最低的归属层级；更高层文档链接到那里。
 
 把每个范围内文档归类为教程或参考。教程沿着有序路径通向某个结果，只引入每一步需要的内容。参考定义查找范围和当前行为，不含教学顺序。实质性的教程内容和参考内容要分开；当任一部分较小时，为章节加标签。
 
@@ -30,14 +30,14 @@
 | 模块组文档（`module-group`，按需） | 一组相关模块的整体能力、直接下属模块的职责、组合关系与导航 | 单个模块的使用方式、配置、限制和内部实现（→ 模块文档） |
 | [持久化记录](persistence-changes/README.md) | 持久化类型变更确认、发布对比和完整的历史格式 schema | 纯行为变更；当前运行时契约（→ subsystems 或模块文档） |
 | [cookbook/](cookbook/README.md) | 带编号验证步骤的分步操作指南 | 设计理由（→ 各指南链接的 Agent Note）、场景判断（→ Skills） |
-| [研发输入](../研发输入/README.md) | 原始需求、外部约束、参考资料和梳理成果 | 已验证的决策（→ Agent Note）、当前系统契约（→ docs 或模块文档） |
+| [dev-inputs](../dev-inputs/README.md) | 原始需求、外部约束、参考资料和梳理成果 | 已验证的决策（→ Agent Note）、当前系统契约（→ docs 或模块文档） |
 | [对dsh开发体系研究/](对dsh开发体系研究/README.md) | 对参考体系的调查研究：机制、证据、可复用原则和不采纳理由；设计新机制或提取模板前查阅 | 本仓库当前机制与已定决策（→ [体系架构](architecture.md)、[Agent Note](../.agents/notes/README.md)）；原始清单、截图和未经验证的推断 |
 | Skills（`.agents/skills/`） | 可复用工作流和专门的决策标准 | 产品与运行时契约（→ docs 或源码） |
 | 生成的参考 | 从源码重新生成的穷举参考；生成区域的结构与生产者声明由门禁校验 | 手工编辑生成的英文源或生成区域 |
 
-放置：bug → 复盘；理由 → Agent Note；流程 → cookbook；类型定义 → subsystems；模块契约 → 模块文档；模块分组 → 模块组文档；常驻指令 → 根 `AGENTS.md` 并附理由链接；按工件区分的评审规则 → `defensive-patterns/`；写代码的设计规则 → `core-guidelines/`；待验证的原始材料 → `研发输入/`；参考体系研究 → [对dsh开发体系研究](对dsh开发体系研究/README.md)。
+放置：bug → 复盘；理由 → Agent Note；流程 → cookbook；类型定义 → subsystems；模块契约 → 模块文档；模块分组 → 模块组文档；常驻指令 → 根 `AGENTS.md` 并附理由链接；按工件区分的评审规则 → `defensive-patterns/`；写代码的设计规则 → `core-guidelines/`；待验证的原始材料 → `dev-inputs/`；参考体系研究 → [对dsh开发体系研究](对dsh开发体系研究/README.md)。
 
-接管已有项目时，`docs/handover/` 只承接需迁移的旧项目知识，不是归属层，也不是旧文档备份：不声明 `kind`，迁出并完成正式归属后删除，目录清空后连同根 `AGENTS.md` 的临时链接移除；模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
+接管已有项目时，`docs/handover/` 是旧项目知识的接管区，不是归属层、旧文档备份或未决事项清单，不声明 `kind`；接管完成以知识项处置完整和新体系独立维护为准，目录清空是结果。模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
 
 <a id="writing-rules"></a>
 ## 写作规则
@@ -81,4 +81,4 @@
 
 ## 仓库引用
 
-当前文件使用相对 Markdown 链接，历史引用使用 tag 或 PR 编号。Markdown 结构门禁覆盖维护中的 Markdown 文档（含模块 README），排除研发输入、归档记录和 `node_modules/`。文档改动提交前运行 `pnpm run test:docs`：它依次检查元数据与 kind、模块与模块组文档、子系统关联、源码文档引用、持久化记录、生成区域、段落换行、相对链接与锚点、commit 标识引用和字数预算。关键门禁的失败路径由 `pnpm run test:gates` 覆盖；新增或修改门禁时同时补用例。生成区域登记在 `scripts/generated-docs.manifest.json`，声明生产方后才能进入门禁。变更影响清单由 `pnpm run verify-change-docs` 按 `scripts/change-doc-rules.json` 输出：本地默认提示，CI 以 `--strict` 执行已建立的 `require` 规则；当前没有这类规则。
+当前文件使用相对 Markdown 链接，历史引用使用 tag 或 PR 编号。Markdown 结构门禁覆盖维护中的 Markdown 文档（含模块 README），排除 dev-inputs、归档记录和 `node_modules/`。文档改动提交前运行 `pnpm run test:docs`：它依次检查元数据与 kind、模块与模块组文档、子系统关联、源码文档引用、持久化记录、生成区域、段落换行、相对链接与锚点、commit 标识引用和字数预算。关键门禁的失败路径由 `pnpm run test:gates` 覆盖；新增或修改门禁时同时补用例。生成区域登记在 `scripts/generated-docs.manifest.json`，声明生产方后才能进入门禁。变更影响清单由 `pnpm run verify-change-docs` 按 `scripts/change-doc-rules.json` 输出：本地默认提示，CI 以 `--strict` 执行已建立的 `require` 规则；当前没有这类规则。

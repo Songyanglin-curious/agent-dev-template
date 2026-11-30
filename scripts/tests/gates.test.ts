@@ -595,12 +595,12 @@ test('documentation gates report empty corpora instead of silently passing', () 
 
 function taskWorkspace(files: Readonly<Record<string, string>>): Workspace {
   return workspace({
-    '研发任务/README.md': '# 研发任务\n',
-    '研发任务/进行中/.gitkeep': '',
-    '研发任务/归档/已交付/.gitkeep': '',
-    '研发任务/归档/已放弃/.gitkeep': '',
-    '研发任务/归档/已替代/.gitkeep': '',
-    '研发输入/需求.md': '# 需求\n',
+    'dev-tasks/README.md': '# 研发任务\n',
+    'dev-tasks/active/.gitkeep': '',
+    'dev-tasks/archive/delivered/.gitkeep': '',
+    'dev-tasks/archive/abandoned/.gitkeep': '',
+    'dev-tasks/archive/superseded/.gitkeep': '',
+    'dev-inputs/需求.md': '# 需求\n',
     ...files,
   })
 }
@@ -609,13 +609,13 @@ function taskDoc(
   status: string,
   options: { input?: string; omitSection?: string; extra?: string } = {},
 ): string {
-  const input = options.input ?? '[需求](../../研发输入/需求.md)'
+  const input = options.input ?? '[需求](../../dev-inputs/需求.md)'
   const sections = [
     ['任务目标与背景', '说明任务目标。'],
     ['关联输入', input],
     ['工作范围与验收条件', '- 范围：示例。\n- 验收：示例通过。'],
     ['进展记录', '- 2026-11-27：创建任务。'],
-    ['最终交付结果', status === '进行中' ? '待交付。' : '已交付示例。'],
+    ['最终交付结果', status === 'active' ? '待交付。' : '已交付示例。'],
     ['验证结果', '示例检查通过。'],
     ['遗留问题', '无。'],
   ].filter(([heading]) => heading !== options.omitSection)
@@ -632,15 +632,15 @@ function taskDoc(
 
 test('verify-tasks accepts active and archived task records', () => {
   const current = taskWorkspace({
-    '研发任务/进行中/2026-11-27-successor.md': taskDoc('进行中'),
-    '研发任务/归档/已交付/2026-11-27-delivered.md': taskDoc('已交付', { input: '无。' }),
-    '研发任务/归档/已放弃/2026-11-27-abandoned.md': taskDoc('已放弃', {
+    'dev-tasks/active/2026-11-27-successor.md': taskDoc('active'),
+    'dev-tasks/archive/delivered/2026-11-27-delivered.md': taskDoc('delivered', { input: '无。' }),
+    'dev-tasks/archive/abandoned/2026-11-27-abandoned.md': taskDoc('abandoned', {
       input: '无。',
       extra: '## 放弃原因\n\n示例原因。\n',
     }),
-    '研发任务/归档/已替代/2026-11-27-old.md': taskDoc('已替代', {
+    'dev-tasks/archive/superseded/2026-11-27-old.md': taskDoc('superseded', {
       input: '无。',
-      extra: '## 替代关系\n\n- 由 [新任务](../../进行中/2026-11-27-successor.md) 替代。\n',
+      extra: '## 替代关系\n\n- 由 [新任务](../../active/2026-11-27-successor.md) 替代。\n',
     }),
   })
   try {
@@ -654,12 +654,12 @@ test('verify-tasks accepts active and archived task records', () => {
 
 test('verify-tasks rejects status and directory mismatches', () => {
   const current = taskWorkspace({
-    '研发任务/进行中/2026-11-27-wrong-status.md': taskDoc('已交付'),
+    'dev-tasks/active/2026-11-27-wrong-status.md': taskDoc('delivered'),
   })
   try {
     const result = current.run('verify-tasks.ts')
     assert.equal(result.status, 1)
-    assert.match(result.stderr, /status "已交付" does not match its directory/u)
+    assert.match(result.stderr, /status "delivered" does not match its directory/u)
   } finally {
     cleanup(current)
   }
@@ -667,7 +667,7 @@ test('verify-tasks rejects status and directory mismatches', () => {
 
 test('verify-tasks rejects missing sections and broken local references', () => {
   const missingSection = taskWorkspace({
-    '研发任务/进行中/2026-11-27-missing-section.md': taskDoc('进行中', { omitSection: '验证结果' }),
+    'dev-tasks/active/2026-11-27-missing-section.md': taskDoc('active', { omitSection: '验证结果' }),
   })
   try {
     const result = missingSection.run('verify-tasks.ts')
@@ -678,8 +678,8 @@ test('verify-tasks rejects missing sections and broken local references', () => 
   }
 
   const brokenLink = taskWorkspace({
-    '研发任务/进行中/2026-11-27-broken-link.md': taskDoc('进行中', {
-      input: '[缺失输入](../../研发输入/missing.md)',
+    'dev-tasks/active/2026-11-27-broken-link.md': taskDoc('active', {
+      input: '[缺失输入](../../dev-inputs/missing.md)',
     }),
   })
   try {
@@ -693,7 +693,7 @@ test('verify-tasks rejects missing sections and broken local references', () => 
 
 test('verify-tasks requires abandonment reasons and replacement links', () => {
   const abandoned = taskWorkspace({
-    '研发任务/归档/已放弃/2026-11-27-abandoned.md': taskDoc('已放弃'),
+    'dev-tasks/archive/abandoned/2026-11-27-abandoned.md': taskDoc('abandoned'),
   })
   try {
     const result = abandoned.run('verify-tasks.ts')
@@ -704,7 +704,7 @@ test('verify-tasks requires abandonment reasons and replacement links', () => {
   }
 
   const replaced = taskWorkspace({
-    '研发任务/归档/已替代/2026-11-27-replaced.md': taskDoc('已替代', {
+    'dev-tasks/archive/superseded/2026-11-27-replaced.md': taskDoc('superseded', {
       input: '无。',
       extra: '## 替代关系\n\n无。\n',
     }),
@@ -739,15 +739,15 @@ test('verify-repository-references rejects a maintained commit reference', () =>
 test('verify-repository-references ignores raw research inputs', () => {
   const current = workspace({
     '.gitignore': 'node_modules/\n',
-    '研发输入/raw.md': '# Raw\n',
+    'dev-inputs/raw.md': '# Raw\n',
   })
   try {
     initGit(current, true)
     const commit = headCommit(current)
-    writeFileSync(join(current.dir, '研发输入/raw.md'), `# Raw\n\n${commit}\n`)
+    writeFileSync(join(current.dir, 'dev-inputs/raw.md'), `# Raw\n\n${commit}\n`)
     const result = current.run('verify-repository-references.ts')
     assert.equal(result.status, 0)
-    assert.doesNotMatch(result.stderr, /研发输入\/raw\.md/u)
+    assert.doesNotMatch(result.stderr, /dev-inputs\/raw\.md/u)
   } finally {
     cleanup(current)
   }

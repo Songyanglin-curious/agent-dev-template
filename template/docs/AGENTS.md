@@ -17,11 +17,11 @@
 | [持久化记录](persistence-changes/README.md) | 历史结构、前驱、兼容决策与验证 | 当前运行时读写说明 |
 | [核心准则](core-guidelines/README.md) / [防御性模式](defensive-patterns/README.md) | 设计时遵循的编号规则 / 按工件可识别的缺陷判据 | 单个业务对象的约定、事故时间线 |
 | [Cookbook](cookbook/README.md) / [复盘](postmortem/README.md) | 可验证的重复操作 / 单次事故的经过、根因、保障 | 尚未验证的步骤、日常进度 |
-| [研发输入](../研发输入/README.md) / [研发任务](../研发任务/README.md) | 外部原文与约束 / 本次目标、范围、交付与遗留 | 系统现状、长期设计理由 |
+| [dev-inputs](../dev-inputs/README.md) / [dev-tasks](../dev-tasks/README.md) | 外部原文与约束 / 本次目标、范围、交付与遗留 | 系统现状、长期设计理由 |
 | [Agent Note](../.agents/notes/README.md) | 长期取舍、替代方案、后果与验证；归档是冻结的历史 | 任务清单或当前系统的权威说明 |
 | 专项 Skill / 生成参考 | 场景工作流与判断标准 / 生成器拥有的穷举结果 | 产品契约 / 手工编辑的生成区域 |
 
-接管已有项目时，`docs/handover/` 是旧项目知识的临时迁移区，不是归属层，也不备份旧文档：旧文档经筛选、核实和整理后，需要新体系接管的内容暂存于此，不声明 `kind`；迁出并完成正式归属后连同临时入口移除。没有需要迁移的内容不建目录。模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
+接管已有项目时，`docs/handover/` 是旧项目知识的接管区，不是归属层，也不是旧文档备份，也不是未决事项清单：单位是知识项，核实发生在区内而不是进入条件，每项被正式文档或 Agent Note 承接、或被判定退役后才删除；目录清空是完成的结果，完成判据是知识项处置完整且新体系可独立维护。没有需要接管的知识不建目录，且不声明 `kind`。模板文件冲突按 [project-onboarding](../.agents/skills/project-onboarding/SKILL.md) 的接入与文件合并规则处理，不进入 handover。
 
 <a id="writing-rules"></a>
 ## 写作规则

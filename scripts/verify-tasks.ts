@@ -15,18 +15,17 @@ import {
   readRepositoryFile,
   REPO_ROOT,
 } from './doc-tooling.ts'
+import {
+  ABANDONED,
+  ACTIVE,
+  ARCHIVE,
+  DEV_TASKS,
+  STATUS_BY_TASK_DIRECTORY,
+  SUPERSEDED,
+  TERMINAL_STATUSES,
+  TASK_STATUSES,
+} from './governance-paths.ts'
 
-const TASK_ROOT = '研发任务'
-const ACTIVE = '进行中'
-const ARCHIVE = '归档'
-const TERMINAL = ['已交付', '已放弃', '已替代'] as const
-const STATUS_BY_DIR = new Map<string, string>([
-  [ACTIVE, '进行中'],
-  [`${ARCHIVE}/已交付`, '已交付'],
-  [`${ARCHIVE}/已放弃`, '已放弃'],
-  [`${ARCHIVE}/已替代`, '已替代'],
-])
-const VALID_STATUSES = new Set(STATUS_BY_DIR.values())
 const REQUIRED_SECTIONS = [
   '任务目标与背景',
   '关联输入',
@@ -97,37 +96,37 @@ function sectionBody(source: string, heading: string): string | undefined {
   return section.split('\n').slice(1).join('\n').trim()
 }
 
-if (!existsSync(resolve(REPO_ROOT, TASK_ROOT))) {
-  fail(`${TASK_ROOT}/: task root is missing`)
+if (!existsSync(resolve(REPO_ROOT, DEV_TASKS))) {
+  fail(`${DEV_TASKS}/: task root is missing`)
 } else {
-  if (!existsSync(resolve(REPO_ROOT, TASK_ROOT, 'README.md'))) {
-    fail(`${TASK_ROOT}/README.md: task rules are required`)
+  if (!existsSync(resolve(REPO_ROOT, DEV_TASKS, 'README.md'))) {
+    fail(`${DEV_TASKS}/README.md: task rules are required`)
   }
-  for (const entry of list(TASK_ROOT)) {
+  for (const entry of list(DEV_TASKS)) {
     if (entry.isFile() && entry.name === 'README.md') continue
     if (entry.isDirectory() && (entry.name === ACTIVE || entry.name === ARCHIVE)) continue
-    fail(`${TASK_ROOT}/${entry.name}: only README.md, ${ACTIVE}/ and ${ARCHIVE}/ are allowed at the task root`)
+    fail(`${DEV_TASKS}/${entry.name}: only README.md, ${ACTIVE}/ and ${ARCHIVE}/ are allowed at the task root`)
   }
-  if (existsSync(resolve(REPO_ROOT, TASK_ROOT, ACTIVE))) {
-    collectTasks(`${TASK_ROOT}/${ACTIVE}`, STATUS_BY_DIR.get(ACTIVE) ?? '')
+  if (existsSync(resolve(REPO_ROOT, DEV_TASKS, ACTIVE))) {
+    collectTasks(`${DEV_TASKS}/${ACTIVE}`, STATUS_BY_TASK_DIRECTORY.get(ACTIVE) ?? '')
   } else {
-    fail(`${TASK_ROOT}/${ACTIVE}/: active task directory is missing`)
+    fail(`${DEV_TASKS}/${ACTIVE}/: active task directory is missing`)
   }
-  if (existsSync(resolve(REPO_ROOT, TASK_ROOT, ARCHIVE))) {
-    for (const entry of list(`${TASK_ROOT}/${ARCHIVE}`)) {
-      if (!entry.isDirectory() || !(TERMINAL as readonly string[]).includes(entry.name)) {
-        fail(`${TASK_ROOT}/${ARCHIVE}/${entry.name}: only ${TERMINAL.join(', ')} directories are allowed`)
+  if (existsSync(resolve(REPO_ROOT, DEV_TASKS, ARCHIVE))) {
+    for (const entry of list(`${DEV_TASKS}/${ARCHIVE}`)) {
+      if (!entry.isDirectory() || !(TERMINAL_STATUSES as readonly string[]).includes(entry.name)) {
+        fail(`${DEV_TASKS}/${ARCHIVE}/${entry.name}: only ${TERMINAL_STATUSES.join(', ')} directories are allowed`)
         continue
       }
-      collectTasks(`${TASK_ROOT}/${ARCHIVE}/${entry.name}`, entry.name)
+      collectTasks(`${DEV_TASKS}/${ARCHIVE}/${entry.name}`, entry.name)
     }
-    for (const status of TERMINAL) {
-      if (!existsSync(resolve(REPO_ROOT, TASK_ROOT, ARCHIVE, status))) {
-        fail(`${TASK_ROOT}/${ARCHIVE}/${status}/: terminal task directory is missing`)
+    for (const status of TERMINAL_STATUSES) {
+      if (!existsSync(resolve(REPO_ROOT, DEV_TASKS, ARCHIVE, status))) {
+        fail(`${DEV_TASKS}/${ARCHIVE}/${status}/: terminal task directory is missing`)
       }
     }
   } else {
-    fail(`${TASK_ROOT}/${ARCHIVE}/: archive directory is missing`)
+    fail(`${DEV_TASKS}/${ARCHIVE}/: archive directory is missing`)
   }
 }
 
@@ -152,8 +151,8 @@ for (const [file, expectedStatus] of tasks) {
     fail(`${file}: frontmatter must contain only the status field`)
   }
   const status = frontmatter.data.status
-  if (typeof status !== 'string' || !VALID_STATUSES.has(status)) {
-    fail(`${file}: status must be one of ${[...VALID_STATUSES].join(', ')}`)
+  if (typeof status !== 'string' || !TASK_STATUSES.has(status)) {
+    fail(`${file}: status must be one of ${[...TASK_STATUSES].join(', ')}`)
   } else if (status !== expectedStatus) {
     fail(`${file}: status "${status}" does not match its directory (expected "${expectedStatus}")`)
   }
@@ -163,15 +162,15 @@ for (const [file, expectedStatus] of tasks) {
     if (!h2.has(section)) fail(`${file}: missing ## ${section}`)
   }
 
-  if (status === '已放弃' && (sectionBody(source, '放弃原因') ?? '').length === 0) {
-    fail(`${file}: 已放弃 tasks need a non-empty ## 放弃原因`)
+  if (status === ABANDONED && (sectionBody(source, '放弃原因') ?? '').length === 0) {
+    fail(`${file}: ${ABANDONED} tasks need a non-empty ## 放弃原因`)
   }
 
   let replacementFound = false
-  if (status === '已替代') {
+  if (status === SUPERSEDED) {
     const section = h2Section(source, '替代关系')
     if (section === undefined) {
-      fail(`${file}: 已替代 tasks need ## 替代关系`)
+      fail(`${file}: ${SUPERSEDED} tasks need ## 替代关系`)
     } else {
       for (const link of documentLinks(section)) {
         const target = localTarget(file, link.url, link.line)
@@ -192,7 +191,7 @@ if (failures.length > 0) {
   process.exit(1)
 }
 
-const activeCount = [...tasks.values()].filter(status => status === '进行中').length
+const activeCount = [...tasks.values()].filter(status => status === ACTIVE).length
 const archivedCount = tasks.size - activeCount
 console.log(
   `verify-tasks: ${String(tasks.size)} task(s) checked`

@@ -27,9 +27,9 @@
 | `verify-doc-refs` | `src/`、`app/`、`scripts/` 下的源码（排除 `scripts/tests/` 测试夹具） | 注释中引用的 `docs/...` 与 `.agents/notes/...` 路径必须存在 |
 | `verify-persistence-records` | `docs/persistence-changes/**/*.md` | 记录位置、frontmatter、必需章节、唯一 YAML 声明块、digest 语法、前驱记录、伴生 schema |
 | `verify-generated-docs` | 维护中的 Markdown（含模块 README） | 生成区域标记成对、不嵌套、不重复，且每个含生成区域的文档在清单中声明生产者 |
-| `verify-md-wrap` | 维护中的 Markdown（根、`docs/`、Notes、Skills、模块 README；排除研发输入与归档） | 每个段落只占一个物理行；归档记录除外 |
+| `verify-md-wrap` | 维护中的 Markdown（根、`docs/`、Notes、Skills、模块 README；排除 dev-inputs 与归档） | 每个段落只占一个物理行；归档记录除外 |
 | `verify-md-links` | 同上 | 相对链接目标存在；指向 Markdown 的锚点存在 |
-| `verify-repository-references` | Git 跟踪与未忽略的新维护文件（排除 `vendor/`、归档记录、`研发输入/`） | 维护中的文件不引用可解析为 commit 的十六进制标识；原始资料保留原文，不因门禁改写 |
+| `verify-repository-references` | Git 跟踪与未忽略的新维护文件（排除 `vendor/`、归档记录、`dev-inputs/`） | 维护中的文件不引用可解析为 commit 的十六进制标识；原始资料保留原文，不因门禁改写 |
 | `verify-doc-budgets` | `scripts/doc-budgets.manifest.json` 登记的文件 | 每个常驻文档不超过登记上限；缺失文件失败 |
 | `verify-agent-note-classification` | `.agents/notes/{proposed,implemented,rejected}/` | 生命周期、类别目录与文件名结构合法，禁止集中索引 |
 | `verify-agent-note-format` | 活跃 Agent Note | 头部三行、`Status:` 与目录一致、必需章节、`## Alternatives considered`、implemented 禁用提案标题 |
@@ -42,6 +42,7 @@
 
 | 模块 | 职责 |
 |---|---|
+| `governance-paths.ts` | 目录名、归档子目录与任务状态值的唯一真相源 |
 | `doc-tooling.ts` | frontmatter、标题、H2 章节、链接、表格、仓库 Markdown 发现、仓库根路径 |
 | `verify-md-links.ts` | 链接与锚点解析，含同一文件的 `#fragment`；根路径与外部 URL 跳过 |
 | `repo-files.ts` | 不复用 Node glob 的确定性目录遍历、glob 段匹配、符号链接去重、行级引用扫描 |
@@ -69,7 +70,7 @@
 
 ## 回归测试与 CI
 
-`pnpm run test:gates` 用 `node:test` 在临时工作区运行关键门禁的失败路径：坏链接（含模块 README）、缺失的预算文档、无效基线、Git 缺失时的跳过、错误的 Agent Note 格式、维护文件中的 commit 标识、模块组与独立模块混合时的子系统关联、模块摘要与三类持久化记录的中文标题、六个门禁的空语料扫描可见性、研发任务状态与引用，以及 `require` 在默认与 `--strict` 下的差异、`--list-rules` 输出与 `hardenWhen` 约束；同时验证 `研发输入/` 中的原始 commit 标识被排除。正向通过不能证明能发现错误；修改门禁时同时补失败用例。
+`pnpm run test:gates` 用 `node:test` 在临时工作区运行关键门禁的失败路径：坏链接（含模块 README）、缺失的预算文档、无效基线、Git 缺失时的跳过、错误的 Agent Note 格式、维护文件中的 commit 标识、模块组与独立模块混合时的子系统关联、模块摘要与三类持久化记录的中文标题、六个门禁的空语料扫描可见性、任务状态与引用，以及 `require` 在默认与 `--strict` 下的差异、`--list-rules` 输出与 `hardenWhen` 约束；同时验证 `dev-inputs/` 中的原始 commit 标识被排除。正向通过不能证明能发现错误；修改门禁时同时补失败用例。
 
 `.github/workflows/docs.yml` 在 push 和 pull request 上运行 `test:gates`、`test:tools`、`verify-tasks`、`test:docs`、`test:notes`；pull request 额外以 `--strict` 运行变更影响检查。CI 能发现问题，但只有把该工作流设为仓库的必需检查，才会阻止不合规的合并。
 

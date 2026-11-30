@@ -177,7 +177,7 @@ test('verify-change-docs matches Chinese and spaced paths in owners', () => {
   const rules = JSON.stringify({
     version: 1,
     rules: [{
-      when: ['研发任务/**/*.md'],
+      when: ['docs/模块文档/**/*.md'],
       owners: ['docs/文档规则.md'],
       reason: 'fixture ownership with non-ASCII paths',
       level: 'require',
@@ -186,12 +186,12 @@ test('verify-change-docs matches Chinese and spaced paths in owners', () => {
   const current = workspace({
     '.gitignore': 'node_modules/\n',
     'scripts/change-doc-rules.json': `${rules}\n`,
-    '研发任务/进行中/2026-01-01-示例任务.md': '# 任务\n',
+    'docs/模块文档/任务说明.md': '# 说明\n',
     'docs/文档规则.md': '# 文档规则\n',
   })
   try {
     initGit(current, true)
-    writeFileSync(join(current.dir, '研发任务/进行中/2026-01-01-示例任务.md'), '# 任务\n\n更新。\n')
+    writeFileSync(join(current.dir, 'docs/模块文档/任务说明.md'), '# 说明\n\n更新。\n')
     writeFileSync(join(current.dir, 'docs/文档规则.md'), '# 文档规则\n\n规则正文。\n')
     const result = current.run('verify-change-docs.ts', ['--base', 'HEAD', '--strict'])
     assert.equal(result.status, 0)
@@ -260,7 +260,7 @@ test('verify-agent-note-format rejects a malformed note', () => {
 test('verify-tasks rejects status and directory mismatches', () => {
   const task = [
     '---',
-    'status: 已交付',
+    'status: delivered',
     '---',
     '# 任务：示例',
     '',
@@ -287,11 +287,11 @@ test('verify-tasks rejects status and directory mismatches', () => {
     '',
   ].join('\n')
   const current = workspace({
-    '研发任务/README.md': '# 研发任务\n',
-    '研发任务/进行中/2026-01-01-示例.md': task,
-    '研发任务/归档/已交付/.gitkeep': '',
-    '研发任务/归档/已放弃/.gitkeep': '',
-    '研发任务/归档/已替代/.gitkeep': '',
+    'dev-tasks/README.md': '# 研发任务\n',
+    'dev-tasks/active/2026-01-01-示例.md': task,
+    'dev-tasks/archive/delivered/.gitkeep': '',
+    'dev-tasks/archive/abandoned/.gitkeep': '',
+    'dev-tasks/archive/superseded/.gitkeep': '',
   })
   try {
     const result = current.run('verify-tasks.ts')

@@ -83,7 +83,7 @@ node scripts/verify-change-docs.ts --list-rules
 
 ### 依赖关系
 
-入口脚本依赖 `doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`。这些模块只依赖 Node 标准库与 `mdast`/`js-yaml` 依赖；门禁之间不互相导入，避免检查顺序影响结果。
+入口脚本依赖 `governance-paths.ts`、`doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`。这些模块只依赖 Node 标准库与 `mdast`/`js-yaml` 依赖；门禁之间不互相导入，避免检查顺序影响结果。
 
 ### 源码导航
 
@@ -98,8 +98,8 @@ node scripts/verify-change-docs.ts --list-rules
 | `verify-generated-docs.ts` | 生成区域标记与生产者声明 |
 | `verify-md-wrap.ts` | 段落物理行规则 |
 | `verify-md-links.ts` | 相对链接与锚点 |
-| `verify-repository-references.ts` | 维护文件中的 commit 标识（排除研发输入、归档和 vendor） |
-| `verify-tasks.ts` | 研发任务目录、状态、章节与本地引用 |
+| `verify-repository-references.ts` | 维护文件中的 commit 标识（排除 dev-inputs、归档和 vendor） |
+| `verify-tasks.ts` | 任务目录、状态、章节与本地引用 |
 | `change-scope.ts` | 按基线报告已提交、暂存、未暂存和未跟踪路径 |
 | `verify-doc-budgets.ts` | 常驻文档字数上限 |
 | `verify-agent-note-classification.ts` | Agent Note 目录与文件名结构 |
@@ -109,6 +109,7 @@ node scripts/verify-change-docs.ts --list-rules
 | `tests/gates.test.ts` | 关键门禁的失败路径回归测试 |
 | `tests/change-scope.test.ts` | 变更范围分类与基线错误测试 |
 | `doc-tooling.ts` | frontmatter、标题、章节、链接、表格与语料发现 |
+| `governance-paths.ts` | 目录名与任务状态的真相源 |
 | `repo-files.ts` | 确定性 glob 遍历、符号链接去重与行级扫描 |
 | `markdown.ts` | Markdown AST 解析与遍历 |
 | `doc-units.ts` | 字数与词等量口径 |

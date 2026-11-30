@@ -5,7 +5,7 @@
  * 数据库将其解析为恰好一个类型为 `commit` 的对象时，
  * 才计为提交引用，因此摘要、大小和纯十进制串从不触发
  * 该门禁。冻结历史 `.agents/notes/archived/`、
- * 第三方来源 `vendor/` 以及原始研究输入 `研发输入/` 被排除：
+ * 第三方来源 `vendor/` 以及原始研究输入 `dev-inputs/` 被排除：
  * 原始材料保留其外部标识符，
  * 而不是为维护门禁而改写。
  */
@@ -14,13 +14,13 @@ import { gitRootArgs } from './repo-files.ts'
 import { execFileSync } from 'node:child_process'
 import { lstatSync, readFileSync, readlinkSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { UNMAINTAINED_PATH_PREFIXES } from './governance-paths.ts'
 
 const root = resolve(import.meta.dirname, '..')
 
 // 至少包含一个十六进制字母的十六进制串；纯十进制串会与
 // 大小、计数和版本组成部分冲突。
 const commitCandidate = /(?<![a-z0-9])(?=[\da-f]{0,39}[a-f])[\da-f]{7,40}(?![a-z0-9])/gi
-const excludedPrefixes = ['vendor/', '.agents/notes/archived/', '研发输入/']
 const gitOutputLimit = 64 * 1024 * 1024
 // 每个对象一行 41 字节；120 万个对象约产生 49 MiB。
 const objectListingLimit = 1024 * 1024 * 1024
@@ -38,7 +38,7 @@ export interface RepositoryReference {
 /** 路径是维护中的文本，而不是第三方或冻结历史。 */
 function isMaintained(file: string): boolean {
   const path = file.replaceAll('\\', '/')
-  return !excludedPrefixes.some(prefix => path.startsWith(prefix))
+  return !UNMAINTAINED_PATH_PREFIXES.some(prefix => path.startsWith(prefix))
 }
 
 /**

@@ -3,6 +3,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { JSON_SCHEMA, load } from 'js-yaml'
+import { isDevInputsPath } from './governance-paths.ts'
 import { isArchivedAgentNotePath, uniqueRepoFiles } from './repo-files.ts'
 
 /** 所有引入本模块的门禁所使用的仓库根目录。 */
@@ -199,13 +200,12 @@ function skipUnauthoredDirectory(relativeDirectory: string): boolean {
     || path.startsWith('node_modules/')
     || path === 'template'
     || path.startsWith('template/')
-    || path === '研发输入'
-    || path.startsWith('研发输入/')
+    || isDevInputsPath(path)
 }
 
 /**
  * 发现结构门禁使用的仓库相对 Markdown 源。
- * 已冻结的 Agent Note、`node_modules/`、模板交付物和研发输入
+ * 已冻结的 Agent Note、`node_modules/`、模板交付物和原始输入
  * 不作为源；活动文档仍可以链接到它们。
  * @returns 相对于仓库根目录的正斜杠路径，已排序。
  */
@@ -238,7 +238,7 @@ export function repositoryMarkdownFiles(
   const skipDirectory = (relativeDirectory: string): boolean => {
     const normalized = relativeDirectory.replaceAll('\\', '/')
     if (normalized === 'node_modules' || normalized.startsWith('node_modules/')) return true
-    if (normalized === '研发输入' || normalized.startsWith('研发输入/')) return true
+    if (isDevInputsPath(normalized)) return true
     return options.excludeTemplate === true
       && (normalized === 'template' || normalized.startsWith('template/'))
   }
