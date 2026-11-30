@@ -242,7 +242,7 @@ test('verify-agent-note-format rejects a malformed note', () => {
       '',
       'Status: proposed',
       '',
-      '## Problem',
+      '## 问题',
       '',
       'Fixture.',
       '',
@@ -252,6 +252,55 @@ test('verify-agent-note-format rejects a malformed note', () => {
     const result = current.run('verify-agent-note-format.ts')
     assert.equal(result.status, 1)
     assert.match(result.stderr, /2026-01-01-sample\.md/u)
+  } finally {
+    cleanup(current)
+  }
+})
+
+test('verify-agent-note-format accepts Chinese headings and rejects English', () => {
+  // 固定章节名为中文；英文标题、缺失章节和提案期标题都必须失败。
+  const chinese = [
+    '# Agent Note: 示例',
+    '',
+    'Status: implemented',
+    '',
+    '## 问题',
+    '',
+    '示例。',
+    '',
+    '## 决策',
+    '',
+    '示例。',
+    '',
+    '## 替代方案',
+    '',
+    '**继续保留英文标题。** 示例。',
+    '',
+    '## 后果',
+    '',
+    '示例。',
+    '',
+  ].join('\n')
+  const notePath = '.agents/notes/implemented/process/2026-01-01-sample.md'
+  const current = workspace({ [notePath]: chinese })
+  try {
+    const accepted = current.run('verify-agent-note-format.ts')
+    assert.equal(accepted.status, 0, accepted.stderr)
+
+    writeFileSync(join(current.dir, notePath), chinese.replace('## 问题', '## Problem'))
+    const englishFirst = current.run('verify-agent-note-format.ts')
+    assert.equal(englishFirst.status, 1)
+    assert.match(englishFirst.stderr, /the first section must be `## 问题`/u)
+
+    writeFileSync(join(current.dir, notePath), chinese.replace('## 替代方案', '## Alternatives considered'))
+    const englishSection = current.run('verify-agent-note-format.ts')
+    assert.equal(englishSection.status, 1)
+    assert.match(englishSection.stderr, /missing `## 替代方案`/u)
+
+    writeFileSync(join(current.dir, notePath), chinese.replace('## 后果', '## 提案\n\n示例。\n\n## 后果'))
+    const proposalHeading = current.run('verify-agent-note-format.ts')
+    assert.equal(proposalHeading.status, 1)
+    assert.match(proposalHeading.stderr, /proposal-era heading/u)
   } finally {
     cleanup(current)
   }

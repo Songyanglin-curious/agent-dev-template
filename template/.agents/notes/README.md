@@ -75,49 +75,53 @@ Status: <status>
 
 ### 正文骨架
 
-每份 Agent Note 的正文以 `## Problem` 开头：动机，写法上不依赖解决方案即可独立成文。后续内容取决于生命周期；固定章节使用以下规范名称且仅限这些名称，而真正独特的技术章节（包拓扑、协议约定、schema 等）在必需章节之间可自由组织。
+每份 Agent Note 的正文以 `## 问题` 开头：动机，写法上不依赖解决方案即可独立成文。后续内容取决于生命周期；固定章节使用以下规范名称且仅限这些名称，而真正独特的技术章节（包拓扑、协议约定、schema 等）在必需章节之间可自由组织。
 
 #### `proposed/`
 
 ```markdown
-## Problem
-## Proposal
+## 问题
+## 提案
 …bespoke sections…
-## Alternatives considered
-## Acceptance criteria
-## Risks
+## 替代方案
+## 验收条件
+## 风险
 ```
 
-`## Proposal` 描述拟议的变更，可以合理地使用将来时态——计划、迁移步骤和待解决问题在工作尚未完成时属于此处。`## Acceptance criteria` 说明什么可观察状态意味着完成。`## Risks` 涵盖可能出错的事项以及该变更有意放弃的东西。
+`## 提案` 描述拟议的变更，可以合理地使用将来时态——计划、迁移步骤和待解决问题在工作尚未完成时属于此处。`## 验收条件` 说明什么可观察状态意味着完成。`## 风险` 涵盖可能出错的事项以及该变更有意放弃的东西。
 
 #### `implemented/`
 
 ```markdown
-## Problem
-## Decision
+## 问题
+## 决策
 …bespoke sections…
-## Alternatives considered
-## Consequences
+## 替代方案
+## 后果
 ```
 
-`## Decision` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented/AGENTS.md) 的要求与之保持同步。
+`## 决策` 以现在时态描述已交付的现实，整个文件按 [implemented/AGENTS.md](implemented/AGENTS.md) 的要求与之保持同步。
 
-`## Consequences` 记录权衡的代价**与**收益。
+`## 后果` 记录权衡的代价**与**收益。
 
-提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## Proposal`、`## Plan`、`## Migration plan` 和 `## Acceptance criteria` 不得出现在 implemented Agent Note 中（见[文档标准](../../docs/AGENTS.md)）。
+提案阶段的标题在此属于规格用语，门禁会拒绝它们：`## 提案`、`## 计划`、`## 迁移计划` 和 `## 验收条件` 不得出现在 implemented Agent Note 中（见[文档标准](../../docs/AGENTS.md)）。
 
-`## Testing`、`## Deferred` 或 `## Related` 章节在陈述现在时态的事实时是允许的。
+`## 验证`、`## 暂缓` 或 `## 相关记录` 章节在陈述现在时态的事实时是允许的。
 
 #### `rejected/`
 
-被否决的 Agent Note 是冻结的提案：保留提案时的所有章节（包括 `## Acceptance criteria` 或 `## Plan`），结论写在 `Status:` 行上。仅头部块、`## Problem` 开头、`## Proposal` 章节以及下方的「曾考虑的替代方案」强制要求适用。
+被否决的 Agent Note 是冻结的提案：保留提案时的所有章节（包括 `## 验收条件` 或 `## 计划`），结论写在 `Status:` 行上。仅头部块、`## 问题` 开头、`## 提案` 章节以及下方的「替代方案」强制要求适用。
 
-### 曾考虑的替代方案——必需
+### 替代方案——必需
 
-每份 Agent Note 都必须包含 `## Alternatives considered` 章节：每个真实的替代方案及其落选原因，每个替代方案用一个加粗引导的段落，或对争议较大的替代方案用 `### Why not <X>?` 子节。记录决策时不记录它击败了什么，就是在邀请反复争论——这正是 Agent Note 旨在防止的问题。
+每份 Agent Note 都必须包含 `## 替代方案` 章节：每个真实的替代方案及其落选原因，每个替代方案用一个加粗引导的段落，或对争议较大的替代方案用 `### 为什么不选 <X>？` 子节。记录决策时不记录它击败了什么，就是在邀请反复争论——这正是 Agent Note 旨在防止的问题。
 
-只记录真正考虑过的方案与证据，不编造讨论历史，也不以日期豁免该章节。
+替代方案是记录下来的，不是凭空编造的。日期早于 2026-07-05 且替代方案无法从记录中重建的 Agent Note，用以下精确注释代替该章节，门禁仅对格式规范之前的文件接受此注释：
+
+```markdown
+<!-- agent-note-format: alternatives-not-recorded (pre-format Agent Note) -->
+```
 
 ### 在生命周期之间移动
 
-将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `Status:` 行并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## Proposal` 改写为现在时态的 `## Decision`，将 `## Acceptance criteria` 和 `## Risks` 折入 `## Consequences`（或折入一个现在时态的 `## Testing`/`## Verification` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented/AGENTS.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 仅在 `Status:` 行添加原因并冻结文件。
+将文件在生命周期文件夹之间移动意味着在同一个变更中更新 `Status:` 行并满足目标文件夹的骨架要求——否则门禁会失败。具体而言，`proposed/` → `implemented/` 将 `## 提案` 改写为现在时态的 `## 决策`，将 `## 验收条件` 和 `## 风险` 折入 `## 后果`（或折入一个现在时态的 `## 验证` 章节，用于描述现在锁定该行为的内容），并用实际交付的内容替换计划——也就是将 [implemented/AGENTS.md](implemented/AGENTS.md) 所要求的改写变成可机械检查的规则。`proposed/` → `rejected/` 仅在 `Status:` 行添加原因并冻结文件。

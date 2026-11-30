@@ -32,11 +32,13 @@
 | `verify-repository-references` | Git 跟踪与未忽略的新维护文件（排除 `vendor/`、归档记录、`dev-inputs/`） | 维护中的文件不引用可解析为 commit 的十六进制标识；原始资料保留原文，不因门禁改写 |
 | `verify-doc-budgets` | `scripts/doc-budgets.manifest.json` 登记的文件 | 每个常驻文档不超过登记上限；缺失文件失败 |
 | `verify-agent-note-classification` | `.agents/notes/{proposed,implemented,rejected}/` | 生命周期、类别目录与文件名结构合法，禁止集中索引 |
-| `verify-agent-note-format` | 活跃 Agent Note | 头部三行、`Status:` 与目录一致、必需章节、`## Alternatives considered`、implemented 禁用提案标题 |
+| `verify-agent-note-format` | 活跃 Agent Note | 头部三行、`Status:` 与目录一致、必需章节、`## 替代方案`、implemented 禁用提案标题 |
 | `verify-archived-agent-notes` | `archived/{kind}/` 与冻结清单 | 归档元数据、内容 hash、只增不改的 manifest；`--write` 追加新 hash |
 | `verify-change-docs` | 相对基线变更的文件 | 输出每个改动的文档归属方；`remind` / `require` 分级，`require` 只在 `--strict` 下缺失即失败；`--list-rules` 打印级别与升级条件 |
 
 `pnpm run test:docs` 依次运行结构、引用、持久化、生成区域、段落换行、链接、提交号、预算和变更影响检查；`pnpm run test:notes` 运行三条 Agent Note 检查；`pnpm run test:gates` 运行关键门禁的失败路径测试。单独运行某个门禁用于定位问题，交付前仍需跑总入口。
+
+Agent Note 的固定章节名是中文：`## 问题`、`## 决策`、`## 替代方案`、`## 后果`，一个现在时态的 `## 验证` 章节合并了原来的 `## Testing` 与 `## Verification`。头部 `# Agent Note:`、`Status:` 行、祖父注释、生命周期与类别目录属于机器契约，保持英文；诊断语句是英文句式加中文标题字面量，与任务门禁的 `missing ## <中文标题>` 一致。新增或改名固定章节时，同时更新规则页、门禁脚本与失败路径用例。
 
 ## 共享工具
 
