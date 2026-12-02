@@ -38,7 +38,7 @@
 | 治理 | 根 [AGENTS.md](AGENTS.md)、[文档标准](docs/AGENTS.md)、[scripts](scripts/README.md)、`.github/workflows/` | 何时做、做没做、格式是否正确 |
 | 模板交付 | [template/](template/README.md) | AI 辅助研发协作模板、接入说明与许可 |
 
-[workbench/](workbench/README.md) 是人的工作台，不属于上述分层：保存常用命令、可执行脚本、流程、资料和账号索引，不是项目事实，不参与门禁扫描；[template/](template/README.md) 只带一份骨架，内容不随模板复制。
+[workbench/](workbench/README.md) 是人的操作目录：常用命令、脚本与备忘，随仓库走但不过门禁、不承诺准确，不属于上述分层；[template/](template/README.md) 只带一份骨架，内容不随模板复制。
 
 对参考体系（DSH）的研究结论见 [对 DSH 开发体系研究](docs/对dsh开发体系研究/README.md)；它记录可复用的设计原则和不采纳的理由，不是本仓库的规则。
 

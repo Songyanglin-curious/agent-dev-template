@@ -6,3 +6,4 @@ secrets*
 *.key
 *.pem
 *.local.*
+本地/
