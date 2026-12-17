@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "instructions",
+      "title": "指令、设计与评审",
+      "when": ["AGENTS.md", ".agents/skills/**/*", "docs/AGENTS.md"],
+      "verify": ["用一个未点名专业领域的真实目标和一个不该触发的相邻任务试跑，检查产物、权限边界和用户负担。"],
+      "scripts": ["test:docs"]
+    },
+    {
+      "id": "governance",
+      "title": "工具行为与适用范围",
+      "when": ["scripts/**/*", "package.json", "pnpm-lock.yaml", ".github/workflows/**/*"],
+      "verify": ["先确认目标文件会被发现。用应通过与应拒绝的样例核对退出码和定位，检查独立仓库。"],
+      "scripts": ["test:tools", "test:gates", "test:docs"]
+    },
+    {
+      "id": "knowledge",
+      "title": "项目约定与交接",
+      "when": ["docs/**/*", "README.md", ".agents/notes/**/*", "dev-tasks/**/*", "dev-inputs/**/*"],
+      "verify": ["从入口找到当前依据，区分原始输入、已定要求和待证假设。核对相对链接与状态。"],
+      "scripts": ["test:docs", "test:notes", "verify-tasks"]
+    }
+  ]
+}

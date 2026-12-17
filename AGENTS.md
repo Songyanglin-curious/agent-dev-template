@@ -20,6 +20,7 @@ agent-dev-template 提供研发协作体系及模板，按需选用。见 [READM
 
 | 改动或活动 | 同一次变更中必须完成 |
 |---|---|
+| 新能力、跨模块变更或体验反馈 | 先用[设计评审](.agents/skills/design-review/SKILL.md)核对专业要求与反例。 |
 | 维护研发任务 | 按 [任务管理](.agents/skills/task-management/SKILL.md) 维护原件，变更状态时移动并运行 `pnpm run verify-tasks` |
 | 初始化、接管或接入模板 | 按 [project-onboarding](.agents/skills/project-onboarding/SKILL.md) 调查、合并模板、处理旧入口。重要架构边界与有争议的权威归属由维护者确认。 |
 | 改门禁、共享工具或清单 | 同步[文档门禁](docs/subsystems/documentation-gates.md)与受影响的[工具说明](scripts/README.md)，逻辑变更补失败用例 |
@@ -36,7 +37,7 @@ agent-dev-template 提供研发协作体系及模板，按需选用。见 [READM
 | 用途 | 命令 |
 |---|---|
 | 安装依赖 | `pnpm install` |
-| 变更范围 | `pnpm run change-scope --base <ref>` |
+| 变更范围、专业核对 | `pnpm run change-scope --base <ref>`、`pnpm run quality-scope --base <ref>` |
 | 文档门禁 | `pnpm run test:docs` |
 | 门禁失败路径测试 | `pnpm run test:gates` |
 | 工具测试 | `pnpm run test:tools` |

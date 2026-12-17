@@ -62,7 +62,7 @@
 ## 关键机制
 
 - **任务范围是实施边界**：调查、研究、讨论默认只读；实施在明确范围内自主完成；超出范围、改变方向或触及未预期契约、持久化、安全、外部操作时暂停确认。交付不等于发布。
-- **变更范围与检查选择**：`change-scope` 报告相对基线的已提交、暂存、未暂存和未跟踪路径；[pre-push-checks](../.agents/skills/pre-push-checks/SKILL.md) 按触及面选择最小证据；[code-review](../.agents/skills/code-review/SKILL.md) 先读要求和归属，再读 diff。
+- [设计评审](../.agents/skills/design-review/SKILL.md)从目标提取约束。[专业检查选择](cookbook/按目标与变更选择专业检查.md)补充实际变更的影响。`change-scope` 列出路径，[代码评审](../.agents/skills/code-review/SKILL.md)核对证据，[提交前检查](../.agents/skills/pre-push-checks/SKILL.md)按需验证。
 - **生命周期表达状态**：Agent Note 所在目录、`Status:` 行和正文章节必须一致，由 `verify-agent-note-format` 交叉检查；归档记录冻结并追加 hash。任务的状态、目录、终态记录和引用由 `verify-tasks` 交叉检查。
 - **门禁只检查结构**：脚本负责格式、元数据、链接、锚点、字数、冻结状态和生成区域所有权；语义质量由评审和 Skills 负责。
 - **变更影响清单**：`verify-change-docs` 按 manifest 生成逐项清单；`remind` 提示、`require` 在 CI 的 `--strict` 下失败，`--strict` 报告强制规则数，`--list-rules` 显示升级条件。

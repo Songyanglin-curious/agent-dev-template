@@ -4,9 +4,10 @@
     "description": "AI 辅助研发协作体系（AI-assisted Development Framework）的源仓库与模板。",
     "scripts": {
         "change-scope": "node scripts/change-scope.ts",
+        "quality-scope": "node scripts/quality-scope.ts",
         "verify-tasks": "node scripts/verify-tasks.ts",
         "test:gates": "node --test scripts/tests/gates.test.ts",
-        "test:tools": "node --test scripts/tests/change-scope.test.ts",
+        "test:tools": "node --test scripts/tests/change-scope.test.ts scripts/tests/quality-scope.test.ts",
         "verify-agent-note-classification": "node scripts/verify-agent-note-classification.ts",
         "verify-agent-note-format": "node scripts/verify-agent-note-format.ts",
         "verify-archived-agent-notes": "node scripts/verify-archived-agent-notes.ts",

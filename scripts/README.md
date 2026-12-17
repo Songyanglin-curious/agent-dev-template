@@ -21,7 +21,7 @@ kind: "module"
 
 ## 能力说明
 
-门禁覆盖文档结构与引用、任务和 Note、持久化、生成区域及文档影响。`change-scope` 报告已提交、暂存、未暂存与未跟踪路径。
+门禁覆盖文档结构与引用、任务和 Note、持久化、生成区域及文档影响。`change-scope` 报告已提交、暂存、未暂存与未跟踪路径。`quality-scope` 提示应核对的行为。
 
 ### 适用场景
 
@@ -50,6 +50,8 @@ node scripts/verify-change-docs.ts --list-rules
 `verify-change-docs` 默认提示，`--strict` 执行 `require` 规则，`--list-rules` 可离线查分级。
 
 ### 配置
+
+[选择专业检查](../docs/cookbook/按目标与变更选择专业检查.md)说明 `quality-scope` 的参数、[规则清单](quality-rules.json)与未映射路径。工具只给建议。
 
 | 配置项 | 默认值 | 含义 |
 |---|---|---|
@@ -83,7 +85,7 @@ node scripts/verify-change-docs.ts --list-rules
 
 ### 依赖关系
 
-入口复用 Markdown、路径、字数及归档模块和 Node、`mdast`、`js-yaml`。
+入口复用 Markdown、路径、字数及归档模块和 Node、`mdast`、`js-yaml`。`quality-scope.ts` 调用 `change-scope.ts`，与文档影响检查共用 `path-glob.ts`。
 
 ### 源码导航
 

@@ -24,6 +24,7 @@
 | 复杂改动或长期设计取舍 | 先查[架构](docs/architecture.md)、子系统和现有决策。需要记录「为什么不选另一方案」时写 [Agent Note](.agents/notes/README.md)，不是每次改动的审批环节；过时决策按[归档规则](.agents/skills/archive-agent-notes/SKILL.md)处理。 |
 | 修改当前行为、契约或文档 | 依[文档标准](docs/AGENTS.md)同步事实；[doc-writing](.agents/skills/doc-writing/SKILL.md)提供五类文档骨架，[prose-standard](.agents/skills/prose-standard/SKILL.md)处理文字契约，[trim-cot-leakage](.agents/skills/trim-cot-leakage/SKILL.md)用于清理失效的推理记录。 |
 | 修复系统性缺陷或沉淀可重复操作 | 事故经过进[复盘](docs/postmortem/README.md)，如何避免同类错误进[防御模式](docs/defensive-patterns/README.md)，重复设计选择进[核心准则](docs/core-guidelines/README.md)，已验证步骤进 [cookbook](docs/cookbook/README.md)。 |
+| 新能力、跨模块决定或体验问题 | 用[设计评审](.agents/skills/design-review/SKILL.md)从目标识别专业要求，按[专业检查指南](docs/cookbook/按目标与变更选择专业检查.md)核对影响。按本项目路径与命令维护[检查清单](scripts/quality-rules.json)。 |
 | 本地变更待评审、交付或准备推送 | 用 [code-review](.agents/skills/code-review/SKILL.md)按证据评审，用 [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md)按范围验证。报告执行过的检查、失败与未覆盖项；交付不触发发布。 |
 
 根规则规定何时行动，专项 Skill 提供对应场景的做法，[Scripts](scripts/README.md)只检查可机械判断的事项。宿主不支持自动发现 Skill 时，直接打开相应文件即可；模板不会自动调度任务、评审或归档。

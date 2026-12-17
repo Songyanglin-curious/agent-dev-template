@@ -71,6 +71,7 @@
 | 收到需求、缺陷报告或外部资料，需要实施和交付 | 外部需求驱动研发 | `dev-inputs/`，再整理为任务 | 输入、任务、Note、docs、交付记录 |
 | 从零初始化项目、接管已有项目/旧体系，或用模板接入现有项目 | 项目初始化与接管 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)：先识别可核实实现、旧治理入口与待接管旧项目知识，再枚举知识项、调查、合并模板文件、处理旧资料 | 最小入口与文档、旧体系备份、知识项清单与处置、合并结果、独立 Agent 验收 |
 | 问题不明确、影响范围大、方案有争议，或触及跨模块契约、持久化结构 | 复杂问题 | 先建立范围与依据，再调查和决策 | 任务、Agent Note、设计证据、评审结论 |
+| 新能力、重要取舍或体验问题 | 设计评审 | [识别专业问题](.agents/skills/design-review/SKILL.md)与[按目标选择检查](docs/cookbook/按目标与变更选择专业检查.md) | 影响设计的判断、反例和验证依据 |
 | 已有本地变更或 PR 待评审 | 评审 | [code-review](.agents/skills/code-review/SKILL.md) 与 `change-scope` | blocker 与 suggestion 报告 |
 | 准备提交或推送 | 提交前检查 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md) | 最小检查结果与交付说明 |
 | 修复了隐蔽、系统性、重复发现成本高的缺陷 | 经验沉淀 | [复盘](docs/postmortem/README.md) 与 [防御性模式](docs/defensive-patterns/README.md) | 复盘记录、防御性模式或准则 |
@@ -284,6 +285,7 @@ flowchart TB
 | 持久化结构记录 | 新增或变更持久化数据结构 | [持久化记录规则](docs/persistence-changes/README.md)、`verify-persistence-records` | Agent 按需；门禁可本地或 CI 执行 | 记录位置、frontmatter、必需章节、声明块、digest、前驱记录与伴生 schema 通过检查 | [持久化记录规则](docs/persistence-changes/README.md) |
 | 治理机制变更 | 修改 `scripts/` 门禁、共享工具或清单；修改 Agent Note 规则、目录或校验脚本；新增或修改 `docs/` 层级、文档 kind 或写作规则 | 根 AGENTS 触发表、[文档标准](docs/AGENTS.md)、[文档门禁](docs/subsystems/documentation-gates.md)、[Agent Note 规则](.agents/notes/README.md)、`test:docs`、`test:gates`、`test:notes` | Agent 按需；门禁可本地或 CI 执行 | 按触发项同步对应归属：文档标准与字数预算、文档门禁页、scripts 说明、Note 规则页、体系架构；门禁逻辑变化同时补失败路径用例 | [文档标准](docs/AGENTS.md)、[文档门禁](docs/subsystems/documentation-gates.md)、[scripts](scripts/README.md)、[Agent Note 规则](.agents/notes/README.md) |
 | 范围确认与提交前检查 | 准备提交或推送，或需要确认本次改动范围 | pre-push-checks Skill、`change-scope`、按触及面选择的门禁 | Agent 按需或人工 | 相对基线的 committed、staged、unstaged、untracked 清单；最小检查证据，失败停止 | [pre-push-checks](.agents/skills/pre-push-checks/SKILL.md)、[scripts](scripts/README.md) |
+| 设计评审 | 新能力、跨模块决策或可能涉及设计的反馈 | `design-review`、`quality-scope` | Agent 按问题选择 | 原任务记录可观察的行为、反例和实际结果，简单问题直接答复 | [方法](.agents/skills/design-review/SKILL.md)、[实操](docs/cookbook/按目标与变更选择专业检查.md) |
 | 代码评审 | 有本地变更或 pull request 待评审 | code-review Skill、`change-scope` | Agent 按需；评审结论由人决定是否采纳 | 用证据报告 blocker 与 suggestion，不以清单全勾作为通过条件；评审 Skill 本身不产生门禁状态 | [code-review](.agents/skills/code-review/SKILL.md) |
 | 机械门禁与变更影响 | push 或 pull request；或需要验证当前改动、定位门禁失败 | `docs` 工作流、`test:docs`、`test:notes`、`verify-tasks`、`test:gates`、`test:tools`、`verify-change-docs` | 自动（CI）与本地按需（Agent 或人） | 退出码和可定位诊断；pull request 额外输出变更影响清单，当前规则均为提示级 | [文档门禁](docs/subsystems/documentation-gates.md)、[scripts](scripts/README.md)、[docs workflow](.github/workflows/docs.yml) |
 | 项目初始化与接管 | 从零初始化、接管已有实现/旧体系，或用模板接入 | [project-onboarding](.agents/skills/project-onboarding/SKILL.md)、[template/](template/README.md)、`docs/handover/` 知识接管区 | Agent 按需；Agent 自主调查与文件合并，重要架构边界和权威归属由维护者确认 | 识别工作内容、合并模板文件、隔离旧入口、枚举知识项并逐项承接或退役、建立最小文档，独立 Agent 验收后移除 handover | [project-onboarding](.agents/skills/project-onboarding/SKILL.md) |
