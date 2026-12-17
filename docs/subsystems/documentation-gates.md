@@ -1,10 +1,10 @@
 # 文档门禁
 
-本页说明 `scripts/` 中门禁脚本共同承担的职责：它们检查哪些语料、以什么方式报告失败、由哪些清单驱动，以及新增门禁时契约如何扩展。单条规则的写作依据在 [文档标准](../AGENTS.md)，触发时机在根 [AGENTS.md](../../AGENTS.md)。
+检查范围、失败语义和清单见本页。写作依据见[文档标准](../AGENTS.md)，触发时机见[根规则](../../AGENTS.md)。
 
 ## 概念
 
-门禁是把“可以机械判定的结构约束”从评审中移出的机制。它不判断内容是否真实、有价值或归属正确；这些仍由评审、[doc-writing](../../.agents/skills/doc-writing/SKILL.md) 和 [prose-standard](../../.agents/skills/prose-standard/SKILL.md) 负责。
+门禁检查结构。内容与归属由评审、[doc-writing](../../.agents/skills/doc-writing/SKILL.md) 和 [prose-standard](../../.agents/skills/prose-standard/SKILL.md) 判断。
 
 每条门禁由三部分构成：要扫描的语料（glob 或清单）、要验证的结构（元数据、章节、链接、预算、冻结 hash 等），以及失败时的诊断。门禁不修改文件；唯一例外是 `verify-archived-agent-notes --write` 追加新封存 hash。
 
@@ -24,7 +24,7 @@
 | `verify-module-readmes` | 同上，按 `kind` 过滤 | 模块摘要与 `已知限制与暂缓工作` 章节；模块组不得携带限制类章节；豁免清单有效 |
 | `verify-module-groups` | 同上 | 模块组必须含 `## 模块与职责` 表，每行链接真实存在的 module 或 module-group 文档，且不含模块专属章节 |
 | `verify-subsystem-pages` | 所有 module-group 文档，加上未被任何模块组列出的 module 文档 | 每个单元至少链接一个存在的 `docs/subsystems/*.md`，否则需要登记豁免；失效豁免会失败 |
-| `verify-doc-refs` | `src/`、`app/`、`scripts/` 下的源码（排除 `scripts/tests/` 测试夹具） | 注释中引用的 `docs/...` 与 `.agents/notes/...` 路径必须存在 |
+| `verify-doc-refs` | `src/`、`app/`、`scripts/` 下的源码，排除 `node_modules/`、`scripts/tests/` | `docs/` 或 `.agents/notes/` 下的 `.md` 路径须存在。支持中文，不解析空格与拼接表达式 |
 | `verify-persistence-records` | `docs/persistence-changes/**/*.md` | 记录位置、frontmatter、必需章节、唯一 YAML 声明块、digest 语法、前驱记录、伴生 schema |
 | `verify-generated-docs` | 维护中的 Markdown（含模块 README） | 生成区域标记成对、不嵌套、不重复，且每个含生成区域的文档在清单中声明生产者 |
 | `verify-md-wrap` | 维护中的 Markdown（根、`docs/`、Notes、Skills、模块 README；排除 dev-inputs 与归档） | 每个段落只占一个物理行；归档记录除外 |
@@ -36,7 +36,7 @@
 | `verify-archived-agent-notes` | `archived/{kind}/` 与冻结清单 | 归档元数据、内容 hash、只增不改的 manifest；`--write` 追加新 hash |
 | `verify-change-docs` | 相对基线变更的文件 | 输出每个改动的文档归属方；`remind` / `require` 分级，`require` 只在 `--strict` 下缺失即失败；`--list-rules` 打印级别与升级条件 |
 
-`pnpm run test:docs` 依次运行结构、引用、持久化、生成区域、段落换行、链接、提交号、预算和变更影响检查；`pnpm run test:notes` 运行三条 Agent Note 检查；`pnpm run test:gates` 运行关键门禁的失败路径测试。单独运行某个门禁用于定位问题，交付前仍需跑总入口。
+`pnpm run test:docs` 依次运行结构、引用、持久化、生成区域、段落换行、链接、提交号、预算和变更影响检查；`pnpm run test:notes` 运行三条 Agent Note 检查；`pnpm run test:gates` 运行关键门禁的失败路径测试。用单项检查定位问题，交付前运行总入口。
 
 Agent Note 的固定章节名是中文：`## 问题`、`## 决策`、`## 替代方案`、`## 后果`，一个现在时态的 `## 验证` 章节合并了原来的 `## Testing` 与 `## Verification`。头部 `# Agent Note:`、`Status:` 行、祖父注释、生命周期与类别目录属于机器契约，保持英文；诊断语句是英文句式加中文标题字面量，与任务门禁的 `missing ## <中文标题>` 一致。新增或改名固定章节时，同时更新规则页、门禁脚本与失败路径用例。
 
@@ -72,7 +72,7 @@ Agent Note 的固定章节名是中文：`## 问题`、`## 决策`、`## 替代�
 
 ## 回归测试与 CI
 
-`pnpm run test:gates` 用 `node:test` 在临时工作区运行关键门禁的失败路径：坏链接（含模块 README）、缺失的预算文档、无效基线、Git 缺失时的跳过、错误的 Agent Note 格式、维护文件中的 commit 标识、模块组与独立模块混合时的子系统关联、模块摘要与三类持久化记录的中文标题、六个门禁的空语料扫描可见性、任务状态与引用，以及 `require` 在默认与 `--strict` 下的差异、`--list-rules` 输出与 `hardenWhen` 约束；同时验证 `dev-inputs/` 中的原始 commit 标识被排除。正向通过不能证明能发现错误；修改门禁时同时补失败用例。
+`pnpm run test:gates` 在临时工作区用 `node:test` 验证模块 README 坏链接、中文路径断链、缺失的预算文档、无效基线、Git 缺失时的跳过、错误的 Agent Note 格式、维护文件中的 commit 标识、模块组与独立模块混合时的子系统关联、模块摘要与三类持久化记录的中文标题、六个门禁的空语料扫描可见性、任务状态与引用，以及 `require` 在默认与 `--strict` 下的差异、`--list-rules` 输出与 `hardenWhen` 约束；同时验证 `dev-inputs/` 中的原始 commit 标识被排除。正向通过不能证明能发现错误；修改门禁时同时补失败用例。
 
 `.github/workflows/docs.yml` 在 push 和 pull request 上运行 `test:gates`、`test:tools`、`verify-tasks`、`test:docs`、`test:notes`；pull request 额外以 `--strict` 运行变更影响检查。CI 能发现问题，但只有把该工作流设为仓库的必需检查，才会阻止不合规的合并。
 

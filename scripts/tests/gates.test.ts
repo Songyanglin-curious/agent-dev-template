@@ -89,6 +89,43 @@ function cleanup(current: Workspace): void {
   rmSync(current.dir, { recursive: true, force: true })
 }
 
+test('verify-doc-refs checks Chinese document and Note paths in project sources', () => {
+  const sources = ['src/index.ts', 'app/view.tsx']
+  const current = workspace({
+    'docs/AGENTS.md': '',
+    '.agents/notes/README.md': '',
+    'docs/指南/换机开发.md': '',
+    '.agents/notes/implemented/process/命名.md': '',
+    'scripts/tests/fixture.ts': '// docs/夹具.md',
+    'dist/output.js': '// docs/产物.md',
+    'scripts/node_modules/demo/index.ts': '// docs/依赖.md',
+  })
+  try {
+    for (const file of sources) {
+      const path = join(current.dir, file)
+      mkdirSync(dirname(path), { recursive: true })
+      writeFileSync(path, [
+        '// 参阅 docs/指南/换机开发.md#启动。',
+        '// .agents/notes/implemented/process/命名.md',
+        '// https://example.org/docs/外部.md 和 docs/其他.mdx',
+      ].join('\n'))
+    }
+    const valid = current.run('verify-doc-refs.ts')
+    assert.equal(valid.status, 0, valid.stderr)
+    for (const file of sources) {
+      writeFileSync(join(current.dir, file), '// 参阅 docs/指南/缺失.md。\n// .agents/notes/缺失.md\n')
+    }
+    const broken = current.run('verify-doc-refs.ts')
+    assert.equal(broken.status, 1, broken.stdout)
+    for (const file of sources) {
+      assert.ok(broken.stderr.includes(file + ':1: documentation reference does not exist: docs/指南/缺失.md'), broken.stderr)
+      assert.ok(broken.stderr.includes(file + ':2: documentation reference does not exist: .agents/notes/缺失.md'), broken.stderr)
+    }
+  } finally {
+    cleanup(current)
+  }
+})
+
 test('verify-md-links rejects a missing relative target', () => {
   const current = workspace({ 'docs/bad.md': '# Bad\n\n[missing](missing.md)\n' })
   try {

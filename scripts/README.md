@@ -6,7 +6,7 @@ kind: "module"
 
 ## 摘要
 
-本模块是仓库的文档与研发门禁工具链。它提供一组可单独运行、也可由 `test:docs` 和 `test:notes` 串联的检查脚本，用退出码和可定位诊断报告结构违规，共享解析模块避免复制 Markdown、frontmatter 与文件发现逻辑；`change-scope` 另报告相对基线的变更路径。门禁只判断可机械验证的结构，内容质量与归属判断仍属于评审和 Skills。
+各门禁可单独运行，或由 `test:docs` 和 `test:notes` 串联。脚本以退出码和定位信息报告结构错误。`change-scope` 列出相对基线的变更路径。内容质量和归属由评审与 Skills 判断。
 
 ## 目录
 
@@ -21,11 +21,11 @@ kind: "module"
 
 ## 能力说明
 
-门禁工具链覆盖文档结构、Agent Note 生命周期、链接与锚点、段落换行、提交号引用、字数预算、持久化记录、生成区域、模块与子系统关联，以及变更影响清单；`change-scope` 报告已提交、暂存、未暂存和未跟踪路径；关键门禁与工具配有回归测试。
+门禁覆盖文档结构与引用、任务和 Note、持久化、生成区域及文档影响。`change-scope` 报告已提交、暂存、未暂存与未跟踪路径。
 
 ### 适用场景
 
-当你需要验证文档改动、定位某个门禁的失败原因，或给项目新增一条结构约束时使用本模块。不需要完整文档检查时，单独运行对应脚本即可；交付前仍以总入口为准。
+验证文档改动、定位失败或新增结构约束时可单跑脚本。交付前运行总入口。
 
 ## 使用方式
 
@@ -47,7 +47,7 @@ node scripts/verify-change-docs.ts --base main --strict
 node scripts/verify-change-docs.ts --list-rules
 ```
 
-成功时打印摘要并以 0 退出；失败时把每条违规写到 stderr 并以非零退出。`verify-change-docs` 默认只提示；`--strict` 只执行 `require` 规则并报告其数量；`--list-rules` 打印级别、归属与升级条件。
+`verify-change-docs` 默认提示，`--strict` 执行 `require` 规则，`--list-rules` 可离线查分级。
 
 ### 配置
 
@@ -79,11 +79,11 @@ node scripts/verify-change-docs.ts --list-rules
 <details>
 <summary>实现细节 — 点击展开</summary>
 
-每个门禁是一个独立入口脚本：解析参数、读取清单、用共享工具取得语料、逐项验证、汇总失败。共享层只提供事实提取，不包含某条门禁的策略。
+各门禁独立解析参数、读取清单、逐项验证并汇总失败。共享层只提取事实。
 
 ### 依赖关系
 
-入口脚本依赖 `governance-paths.ts`、`doc-tooling.ts`、`repo-files.ts`、`markdown.ts`、`doc-units.ts`、`agent-note-tree.ts` 和 `archived-agent-notes.ts`。这些模块只依赖 Node 标准库与 `mdast`/`js-yaml` 依赖；门禁之间不互相导入，避免检查顺序影响结果。
+入口复用 Markdown、路径、字数及归档模块和 Node、`mdast`、`js-yaml`。
 
 ### 源码导航
 
@@ -93,7 +93,7 @@ node scripts/verify-change-docs.ts --list-rules
 | `verify-module-readmes.ts` | 模块摘要与限制章节 |
 | `verify-module-groups.ts` | 模块组的职责表与禁写章节 |
 | `verify-subsystem-pages.ts` | 模块或模块组到子系统页的关联 |
-| `verify-doc-refs.ts` | 源码注释中的文档路径引用 |
+| `verify-doc-refs.ts` | 源码中的文档与 Note 路径，支持中文 |
 | `verify-persistence-records.ts` | 持久化记录的位置、声明与 schema 伴生 |
 | `verify-generated-docs.ts` | 生成区域标记与生产者声明 |
 | `verify-md-wrap.ts` | 段落物理行规则 |
